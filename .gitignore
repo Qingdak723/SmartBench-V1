@@ -1,0 +1,26 @@
+# Arduino / ESP32 build artifacts
+build/
+.pio/
+*.o
+*.elf
+
+# KiCad local settings and temporary files
+*.kicad_prl
+*-backups/
+*.lck
+fp-info-cache
+
+# MATLAB temporary files
+*.asv
+*.m~
+slprj/
+
+# Windows / macOS system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Private credentials
+.env
+.env.local
+secrets.h
