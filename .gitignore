@@ -9,6 +9,7 @@ build/
 *-backups/
 *.lck
 fp-info-cache
+.history/
 
 # MATLAB temporary files
 *.asv
