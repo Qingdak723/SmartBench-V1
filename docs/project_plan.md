@@ -1,46 +1,123 @@
-# Project specification and roadmap
+# Project Specification & Roadmap
 
-## Scope and design decisions (planned)
+*SmartBench V1 — Design Requirements and Experimental Plan*
 
-| Item | Baseline | Verification |
-|---|---|---|
+**Last updated:** December 22, 2026
+
+This document defines the planned system specifications,
+development phases, hardware requirements, and
+experimental validation strategy for SmartBench V1.
+
+## Scope & Design Decisions
+
+| Item | Design Baseline | Verification |
+| :--- | :--- | :--- |
 | Measurement | 1–5 V DC, ≤250 mA | Low-voltage prototype and current limit |
-| MCU | ESP32-C3-DevKitM-1-N4X | Confirm physical board, pinout and dimensions |
-| Sensor | DFRobot SEN0291 INA219, nominal 10 mΩ | Confirm module/shunt; do not reuse 0.1 Ω calibration |
-| Display | SSD1306 128×64 I²C, 3.3 V compatible | Confirm controller, pinout, address and pull-ups |
+| MCU | `ESP32-C3-DevKitM-1-N4X` | Confirm physical board, pinout, and dimensions |
+| Sensor | `DFRobot SEN0291 INA219`, nominal 10 mΩ shunt | Confirm module and shunt resistance; do not reuse 0.1 Ω calibration settings |
+| Display | `SSD1306` 128 × 64 I²C OLED, 3.3 V compatible | Confirm controller, pinout, address, and pull-up configuration |
 | Power | USB for MCU; separate current-limited supply for load | Review shared ground and keep positive supply rails separate |
-| PCB | Two-layer carrier, plug-in modules | Verify footprint, antenna keepout, ERC/DRC and Gerbers |
-| Sampling | 2 Hz (500 ms); CSV: time_s,voltage_V,current_A,power_W | Verify timestamps, units and missed samples |
-| Validation | V ≤2%; I ≤5% at 50–230 mA; 30 min stability | Targets only; independent DMM comparison |
+| PCB | Two-layer carrier board with plug-in modules | Verify footprints, antenna keepout, ERC/DRC, and Gerber files |
+| Sampling | 2 Hz (500 ms) | Verify timestamps, units, and missed samples |
+| Validation | Voltage error ≤2%; current error ≤5% at 50–230 mA; 30 min stability | Independent reference measurements using a DMM |
 
-Optional features deferred: display of cumulative energy, buck-converter efficiency, Wi-Fi, enclosure and SPICE. No mains/high-voltage work.
+**CSV format:** `time_s,voltage_V,current_A,power_W`
 
-## Roadmap
+<sub>*All specifications represent planned design and validation targets. Final hardware specifications remain subject to physical verification.*</sub>
 
-| Phase | Deliverables | Status (2026-12-19) |
-|---|---|---|
-| P0 | Environment, ESP32/C++, KiCad practice and repository | 2/4 tasks complete |
-| P1 | Procurement, module inspection, tool safety | Not started |
-| P2 | Breadboard module tests, integrated firmware, pin map, CSV | Not started |
-| P3 | Schematic, footprints, two-layer PCB, design review, Gerber | Not started |
-| P4 | MATLAB Onramp and CSV analysis | Not started |
-| P5 | Assembly, continuity checks, staged bring-up, regression | Not started |
-| P6 | Load tests, calibration, independent validation, stability and report | Not started |
-| P7 | Reproducible repository, results and project presentation | Not started |
+### Deferred Features
 
-## Planned parts
+- Cumulative energy display
+- DC-DC converter efficiency analysis
+- Wi-Fi connectivity
+- Enclosure design
+- SPICE simulation
 
-ESP32-C3 DevKitM-1 (2); SEN0291 (1); 128×64 SSD1306 I²C OLED (2); 22/47/100/220 Ω 5 W resistors (2 each); breadboard, jumpers, prototyping board; headers, sockets, terminals and protection components; two-layer PCB. Tools include a DMM with fused current input, temperature-controlled soldering iron, enclosed CV/CC supply, calipers and protective equipment. Actual purchases and dimensions are not confirmed.
+> [!WARNING]
+> **SmartBench V1 is limited to low-voltage DC circuits.**
+>
+> Mains and high-voltage work are outside the scope of this project.
 
-## Test plan (theoretical values only)
+## Development Roadmap
 
-| Load | Ideal voltage | Ideal current | Ideal power | Purpose |
-|---|---:|---:|---:|---|
-| 220 Ω | 5 V | 22.73 mA | 0.114 W | Low-current exploration (outside accuracy target) |
-| 100 Ω | 5 V | 50 mA | 0.250 W | Independent validation |
+| Phase | Deliverables |
+| :--- | :--- |
+| `P0` | Development environment, ESP32/C++, KiCad practice, repository setup, and component selection |
+| `P1` | Procurement, module inspection, tool safety, and soldering practice |
+| `P2` | Breadboard module testing, integrated firmware, pin map, and CSV output |
+| `P3` | Schematic, footprints, two-layer PCB, design review, Gerber files, and fabrication |
+| `P4` | MATLAB practice and measurement data analysis |
+| `P5` | PCB assembly, continuity checks, staged hardware bring-up, and regression testing |
+| `P6` | Load testing, calibration, independent validation, stability testing, and experimental report |
+| `P7` | Reproducible repository, final results, and project demonstration |
+
+<sub>*For the latest public development status and completed milestones, see the [Main README](../README.md).*</sub>
+
+## Planned Parts & Equipment
+
+### Core Modules
+
+- ESP32-C3 development board
+- DFRobot SEN0291 INA219 power monitoring module
+- SSD1306 128 × 64 I²C OLED display
+
+### Passive Components & Prototyping
+
+- 5 W load resistors: 22 Ω, 47 Ω, 100 Ω, and 220 Ω
+- Breadboard, jumper wires, and prototyping board
+- Headers, sockets, terminals, and protection components
+- Custom two-layer PCB
+
+### Laboratory Tools
+
+- Digital multimeter with fused current input
+- Temperature-controlled soldering iron
+- Enclosed CV/CC DC power supply
+- Calipers
+- Protective equipment
+
+<sub>*Detailed component quantities, exact models, suppliers, costs, and procurement status are maintained separately in the project BOM.*</sub>
+
+## Experimental Test Plan
+
+### Theoretical Load Conditions
+
+| Load | Ideal Voltage | Ideal Current | Ideal Power | Test Purpose |
+| ---: | ---: | ---: | ---: | :--- |
+| 220 Ω | 5 V | 22.73 mA | 0.114 W | Low-current exploration |
+| 100 Ω | 5 V | 50.00 mA | 0.250 W | Independent validation |
 | 47 Ω | 5 V | 106.38 mA | 0.532 W | Calibration |
 | 22 Ω | 5 V | 227.27 mA | 1.136 W | Independent validation |
-| 100 Ω | 5 V | 50 mA | 0.250 W | Supervised 30-minute stability; approximately 3600 samples at 2 Hz |
+| 100 Ω | 5 V | 50.00 mA | 0.250 W | 30-minute stability test |
 
-Actual resistance, reference voltage/current, timestamps, error, power and energy remain unmeasured. Use measured resistance and load-side voltage, distinguish calibration data from independent verification, and document DMM limitations. MATLAB planned energy calculation: `trapz(t,P)/3600` Wh with time in seconds.
+<sub>*All values are theoretical calculations assuming a 5 V voltage across each nominal resistive load. The 220 Ω load is outside the specified current accuracy validation range of 50–230 mA.*</sub>
 
+### Calibration & Independent Validation
+
+The 47 Ω load is designated as the initial calibration
+point. The 100 Ω and 22 Ω loads are reserved for
+independent validation.
+
+- Measure actual resistance and load-side voltage.
+- Record independent reference voltage and current measurements.
+- Keep calibration data separate from independent validation data.
+- Document DMM accuracy and measurement limitations.
+- Evaluate measurement errors using MATLAB.
+
+### Stability Test
+
+- **Load:** 100 Ω
+- **Duration:** 30 minutes
+- **Sampling rate:** 2 Hz
+- **Expected samples:** Approximately 3,600
+
+The stability test will evaluate measurement consistency,
+timestamps, missing samples, and changes in voltage,
+current, and power over time.
+
+### Energy Calculation
+
+Planned energy calculation in MATLAB:
+
+```matlab
+E_Wh = trapz(t, P) / 3600;
