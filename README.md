@@ -114,15 +114,15 @@ I set up the development tools and dependencies required for SmartBench and veri
 
 I progressed from basic serial and GPIO programming exercises to a simulated power monitor with independently scheduled tasks using `millis()`.
 
-### [`P0.03` — KiCad & PCB Design](learning/P0.03_KiCad_PCB/README.md)
+### [`P0.03` — KiCad & PCB Design](learning/P0.03_KiCad_Practice/README.md)
 
 I practiced the PCB design workflow by creating a two-layer LED circuit, including schematic design, component placement, routing, and design rule checks.
 
-### [`P0.04` — Repository Setup & Component Selection](learning/P0.04_Repository_and_Component_Selection/README.md)
+### `P0.04` — Repository Setup & Component Selection
 
 I organized the SmartBench repository, researched and selected the core hardware components, and prepared a bill of materials for the upcoming procurement stage.
 
-### [`P4.01` — MATLAB Analysis](learning/P4.01_MATLAB/README.md)
+### [`P4.01` — MATLAB Analysis](learning/P4.01_MATLAB_Practice/README.md)
 
 I developed a MATLAB workflow for processing simulated electrical measurements, calculating electrical quantities, visualizing data, and analyzing measurement errors.
 
