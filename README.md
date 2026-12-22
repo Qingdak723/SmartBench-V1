@@ -1,46 +1,170 @@
 # SmartBench V1
 
-**DC Power Monitoring & Analysis System**
+*DC Power Monitoring & Analysis System*
 
-An undergraduate electrical engineering project exploring low-voltage DC power measurement, embedded firmware, PCB design, and experimental data analysis.
+![Status](https://img.shields.io/badge/Status-In_Development-2F81F7?style=flat-square)
+![MCU](https://img.shields.io/badge/MCU-ESP32--C3-475569?style=flat-square)
+![Sensor](https://img.shields.io/badge/Sensor-INA219-475569?style=flat-square)
+![Hardware](https://img.shields.io/badge/Hardware-KiCad-E84A27?style=flat-square)
 
-## Project status
+SmartBench is a personal hardware project I started during my first winter break as an Electrical Engineering student at the University of Illinois Urbana-Champaign. The goal is to develop a low-voltage DC power monitoring system that measures voltage, current, and power, displays real-time readings, and records measurement data for further analysis.
 
-**In development — software preparation (P0).** As of 2026-12-19, the development environment is ready and ESP32/C++ learning exercises have been completed at the compilation level. Hardware has not yet been connected, and no measurement accuracy or PCB performance has been verified.
+I am developing the system through component selection, circuit design, embedded programming, PCB design, hardware assembly, and experimental validation.
 
-## Design goals
+## Project Status & Roadmap
 
-- Monitor a 1–5 V DC load at up to 250 mA.
-- Measure voltage, current and power using an INA219-based sensor.
-- Display V/I/P on an SSD1306 OLED and log CSV over serial at 2 Hz.
-- Design and assemble a two-layer modular carrier PCB.
-- Analyze real measurements, energy and stability in MATLAB.
+> [!NOTE]
+> **In development — P1: Hardware Preparation**
+>
+> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement and preparation are currently in progress.
+>
+> SmartBench hardware has not yet been powered on or integrated. Measurement accuracy and final PCB performance remain unverified.
 
-Planned hardware: ESP32-C3-DevKitM-1, DFRobot SEN0291 INA219 (nominal 10 mΩ shunt), and SSD1306 128×64 I²C OLED. Exact pin assignments, addresses, dimensions, pull-ups and calibration will be verified with physical modules.
+<sub>*Last updated: December 22, 2026*</sub>
 
-## Planned architecture
+### Preparation
+
+- [x] `P0.01` — Development environment setup
+- [x] `P0.02` — ESP32/C++ firmware experiments
+- [x] `P0.03` — KiCad PCB design practice
+- [x] `P0.04` — Repository setup and component pre-order preparation
+- [ ] `P1` — Procurement, hardware inspection, and soldering practice *(In Progress)*
+
+### Hardware & Firmware Development
+
+- [ ] `P2` — Module testing and firmware integration
+- [ ] `P3` — SmartBench PCB design and fabrication
+
+### Analysis & Validation
+
+- [x] `P4.01` — MATLAB analysis using simulated data
+- [ ] `P4.02` — Real measurement data analysis
+- [ ] `P5` — PCB assembly and hardware bring-up
+- [ ] `P6` — Calibration and experimental validation
+- [ ] `P7` — Final documentation and project demonstration
+
+## Design Goals
+
+- **Operating range** — Monitor low-voltage DC circuits operating at 1–5 V and up to 250 mA.
+- **Electrical measurement** — Measure voltage, current, and power using an INA219 sensor.
+- **Real-time display** — Display measurement readings on an OLED screen.
+- **Data acquisition** — Record measurement data in CSV format over serial communication at 2 Hz.
+- **Hardware integration** — Design and assemble a custom two-layer carrier PCB.
+- **Data analysis** — Evaluate measurement accuracy, energy consumption, and system stability using MATLAB.
+
+<sub>*All specifications in this section represent planned design targets.*</sub>
+
+## System Architecture
+
+### Core Hardware Components
+
+| Component | Planned Selection | Function |
+| :--- | :--- | :--- |
+| Microcontroller | `ESP32-C3-DevKitM-1` | Data acquisition and processing |
+| Power sensor | `DFRobot SEN0291 INA219` · 10 mΩ nominal shunt | Voltage and current measurement |
+| Display | `SSD1306` · 128 × 64 I²C OLED | Real-time measurement display |
+| PCB | Custom two-layer carrier board | Hardware integration |
+
+<sub>*Final component specifications, pin assignments, I²C addresses, pull-up configurations, and calibration settings will be confirmed during hardware testing.*</sub>
+
+### Planned Architecture
 
 ```text
 USB ──> ESP32-C3 ── I²C ── INA219
-             └───── I²C ── OLED
+             ├───── I²C ── OLED
              └──── Serial CSV ──> MATLAB
 
-Separate current-limited DC supply ── INA219 ── Load
+Current-limited DC Supply ──> INA219 ──> Load
 ```
 
-The MCU and load supply positive rails must not be interconnected. Grounding and wiring require review before energizing. This is a low-voltage DC project only.
+<sub>*Functional architecture of the planned system. Detailed power connections and grounding are omitted from this diagram.*</sub>
 
-## Documentation
+> [!WARNING]
+> **SmartBench V1 is designed for low-voltage DC circuits only.**
+>
+> The MCU and load supply positive rails must not be interconnected. Verify grounding, wiring, and current limits before powering the system.
 
-- [Design specification and roadmap](docs/project_plan.md)
-- [Environment and dependency versions](docs/environment.md)
-- [Technical references](docs/references.md)
-- [Compilation evidence](learning/P0.02_ESP32_CPP/compilation_log.md)
-- [Learning and debugging notes](learning/P0.02_ESP32_CPP/design_debug_notes.md)
+## Quick Start
 
-## Planned validation
+The following tools are used throughout SmartBench development:
 
-Voltage error ≤2%, current error ≤5% within 50–230 mA, and a supervised 30-minute stability test. These are targets, not measured results.
+- **Arduino IDE** — ESP32 firmware development
+- **KiCad** — Schematic and PCB design
+- **MATLAB** — Measurement data analysis
 
-The final repository will include firmware, KiCad design files, manufacturing outputs, raw measurement data and MATLAB scripts as they become available.
+The current firmware exercises can be compiled in Arduino IDE, and the MATLAB analysis scripts can be executed using the provided simulated measurement data.
 
+See the [Development Environment](docs/environment.md) for software versions, dependencies, and configuration details.
+
+<sub>*Physical hardware setup and operating instructions will be added after system integration and validation.*</sub>
+
+## Project Motivation
+
+With previous experience in AI research and software development, I wanted to gain more hands-on hardware experience and prepare myself for future research and internship opportunities. I started SmartBench to apply what I learned from my first-semester courses and explore embedded systems, PCB design, hardware prototyping, and experimental data analysis.
+
+I also hope to make SmartBench a reusable tool for my future electronics projects and gradually expand its capabilities as I gain more experience in electrical engineering.
+
+## Development Log
+
+### [`P0.01` — Development Environment](docs/environment.md)
+
+I set up the development tools and dependencies required for SmartBench and verified the initial software environment.
+
+### [`P0.02` — ESP32 & C++ Fundamentals](learning/P0.02_ESP32_CPP/README.md)
+
+I progressed from basic serial and GPIO programming exercises to a simulated power monitor with independently scheduled tasks using `millis()`.
+
+### [`P0.03` — KiCad & PCB Design](learning/P0.03_KiCad_PCB/README.md)
+
+I practiced the PCB design workflow by creating a two-layer LED circuit, including schematic design, component placement, routing, and design rule checks.
+
+### [`P0.04` — Repository Setup & Component Selection](learning/P0.04_Repository_and_Component_Selection/README.md)
+
+I organized the SmartBench repository, researched and selected the core hardware components, and prepared a bill of materials for the upcoming procurement stage.
+
+### [`P4.01` — MATLAB Analysis](learning/P4.01_MATLAB/README.md)
+
+I developed a MATLAB workflow for processing simulated electrical measurements, calculating electrical quantities, visualizing data, and analyzing measurement errors.
+
+## Testing & Validation
+
+### Validation Targets
+
+| Parameter | Target |
+| :--- | :--- |
+| Voltage measurement error | $\color{#2F81F7}{\le 2\%}$ |
+| Current measurement error | $\color{#2F81F7}{\le 5\%}$ within 50–230 mA |
+| Stability test | $\color{#2F81F7}{30\text{ min}}$ of continuous monitoring |
+| Data recording rate | $\color{#2F81F7}{2\text{ Hz}}$ |
+| Reference measurement | Independent digital multimeter |
+
+<sub>*These specifications are validation targets. Experimental results will be documented after physical hardware integration.*</sub>
+
+### Planned Investigation
+
+I plan to investigate the following aspects of measurement performance during hardware testing:
+
+- Low-current measurement accuracy
+- Sensor offset and measurement resolution
+- Calibration and independent verification
+- Potential sources of measurement error
+- Long-term measurement stability
+
+## Known Limitations & Future Development
+
+SmartBench V1 is currently designed for small, low-voltage DC circuits. Its planned measurement range limits its application to higher-power loads, while its sampling rate limits the analysis of rapidly changing electrical signals.
+
+### Potential Improvements
+
+- **Measurement range** — Support a wider range of operating voltages and currents.
+- **Measurement quality** — Improve accuracy, calibration, and sampling capabilities.
+- **Automation** — Introduce automated data logging and measurement alerts.
+- **Multi-channel monitoring** — Enable simultaneous measurement of multiple points.
+- **Power electronics analysis** — Explore DC-DC converter efficiency measurement.
+
+I hope to continue developing SmartBench alongside my electrical engineering studies and apply what I learn to future versions of the system.
+
+## Project Resources
+
+- [Project Specification and Roadmap](docs/project_plan.md)
+- [Technical References](docs/references.md)
