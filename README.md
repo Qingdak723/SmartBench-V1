@@ -132,10 +132,10 @@ I developed a MATLAB workflow for processing simulated electrical measurements, 
 
 | Parameter | Target |
 | :--- | :--- |
-| Voltage measurement error | $\color{#2F81F7}{\le 2\%}$ |
-| Current measurement error | $\color{#2F81F7}{\le 5\%}$ within 50–230 mA |
-| Stability test | $\color{#2F81F7}{30\text{ min}}$ of continuous monitoring |
-| Data recording rate | $\color{#2F81F7}{2\text{ Hz}}$ |
+| Voltage measurement error | $`\color{#2F81F7}{\le 2\%}`$ |
+| Current measurement error | $`\color{#2F81F7}{\le 5\%}`$ within 50–230 mA |
+| Stability test | $`\color{#2F81F7}{30\text{ min}}`$ of continuous monitoring |
+| Data recording rate | $`\color{#2F81F7}{2\text{ Hz}}`$ |
 | Reference measurement | Independent digital multimeter |
 
 <sub>*These specifications are validation targets. Experimental results will be documented after physical hardware integration.*</sub>
