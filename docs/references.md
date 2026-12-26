@@ -11,6 +11,7 @@ Component specifications, pinouts, and electrical characteristics should be veri
 - [Arduino IDE](https://www.arduino.cc/en/software/)
 - [Espressif Arduino ESP32 Documentation](https://docs.espressif.com/projects/arduino-esp32/en/latest/)
 - [ESP32-C3-DevKitM-1 User Guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html)
+- [ESP32-C3-DevKitM-1 PCB Dimension Drawing (Rev 1.0)](https://dl.espressif.com/dl/schematics/PCB_ESP32-C3-DEVKITM-1_V1_20200915AA.pdf)
 
 ## Sensors & Display
 

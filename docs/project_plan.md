@@ -2,7 +2,7 @@
 
 *SmartBench V1 — Design Requirements and Experimental Plan*
 
-**Last updated:** December 22, 2026
+**Last updated:** December 26, 2026
 
 This document defines the planned system specifications,
 development phases, hardware requirements, and
@@ -13,9 +13,9 @@ experimental validation strategy for SmartBench V1.
 | Item | Design Baseline | Verification |
 | :--- | :--- | :--- |
 | Measurement | 1–5 V DC, ≤250 mA | Low-voltage prototype and current limit |
-| MCU | `ESP32-C3-DevKitM-1-N4X` | Confirm physical board, pinout, and dimensions |
-| Sensor | `DFRobot SEN0291 INA219`, nominal 10 mΩ shunt | Confirm module and shunt resistance; do not reuse 0.1 Ω calibration settings |
-| Display | `SSD1306` 128 × 64 I²C OLED, 3.3 V compatible | Confirm controller, pinout, address, and pull-up configuration |
+| MCU | `ESP32-C3-DevKitM-1 V1.0` | Board model and preliminary dimensions documented in P1.02; exact module ordering suffix and electrical pinout verification pending |
+| Sensor | `DFRobot SEN0291 INA219`, nominal 10 mΩ shunt | Module and R010 marking inspected in P1.02; electrical testing and calibration pending; do not reuse 0.1 Ω calibration settings |
+| Display | `SSD1306` 128 × 64 I²C OLED, 3.3 V compatible | Physical pin labels and dimensions documented in P1.02; controller, address, pull-up configuration, and electrical compatibility remain to be verified |
 | Power | USB for MCU; separate current-limited supply for load | Review shared ground and keep positive supply rails separate |
 | PCB | Two-layer carrier board with plug-in modules | Verify footprints, antenna keepout, ERC/DRC, and Gerber files |
 | Sampling | 2 Hz (500 ms) | Verify timestamps, units, and missed samples |
@@ -23,7 +23,7 @@ experimental validation strategy for SmartBench V1.
 
 **CSV format:** `time_s,voltage_V,current_A,power_W`
 
-<sub>*All specifications represent planned design and validation targets. Final hardware specifications remain subject to physical verification.*</sub>
+<sub>*Design and validation targets remain unchanged. Preliminary physical inspection is documented in [P1.02 Component Inspection](../learning/P1.02_Component_Inspection/README.md) and its [mechanical dimensions](../learning/P1.02_Component_Inspection/mechanical_dimensions.md). Electrical behavior, final PCB fit, and measurement accuracy remain unverified.*</sub>
 
 ### Deferred Features
 
@@ -121,3 +121,4 @@ Planned energy calculation in MATLAB:
 
 ```matlab
 E_Wh = trapz(t, P) / 3600;
+```

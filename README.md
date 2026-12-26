@@ -16,11 +16,11 @@ I am developing the system through component selection, circuit design, embedded
 > [!NOTE]
 > **In development — P1: Hardware Preparation**
 >
-> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement and preparation are currently in progress.
+> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement (P1.01) and component inspection (P1.02) are complete. Tool and safety checks and soldering practice remain pending.
 >
 > SmartBench hardware has not yet been powered on or integrated. Measurement accuracy and final PCB performance remain unverified.
 
-<sub>*Last updated: December 22, 2026*</sub>
+<sub>*Last updated: December 26, 2026*</sub>
 
 ### Preparation
 
@@ -28,7 +28,7 @@ I am developing the system through component selection, circuit design, embedded
 - [x] `P0.02` — ESP32/C++ firmware experiments
 - [x] `P0.03` — KiCad PCB design practice
 - [x] `P0.04` — Repository setup and component pre-order preparation
-- [ ] `P1` — Procurement, hardware inspection, and soldering practice *(In Progress)*
+- [ ] `P1` — Procurement, hardware inspection, and soldering practice *(2/4 tasks complete)*
 
 ### Hardware & Firmware Development
 
@@ -125,6 +125,14 @@ I organized the SmartBench repository, researched and selected the core hardware
 ### [`P4.01` — MATLAB Analysis](learning/P4.01_MATLAB_Practice/README.md)
 
 I developed a MATLAB workflow for processing simulated electrical measurements, calculating electrical quantities, visualizing data, and analyzing measurement errors.
+
+### `P1.01` — Hardware Procurement
+
+I received the core hardware, prototyping materials, and tools selected for SmartBench.
+
+### [`P1.02` — Component Inspection](learning/P1.02_Component_Inspection/README.md)
+
+I inspected the physical modules, verified available hardware specifications, and recorded mechanical dimensions to prepare for future carrier PCB design.
 
 ## Testing & Validation
 
