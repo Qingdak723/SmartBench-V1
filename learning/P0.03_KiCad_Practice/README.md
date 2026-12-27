@@ -21,7 +21,7 @@ My first exposure to KiCad was through a university workshop. Due to the limited
 
 For SmartBench, I wanted to revisit KiCad at my own pace and develop a better understanding of the PCB design process.
 
-I chose a simple LED circuit because it was already familiar to me from my high school Arduino projects and ECE110 labs. Working with a familiar circuit allowed me to focus on learning schematic capture, footprint assignment, PCB layout, and manufacturing file generation.
+I chose a simple LED circuit because it was already familiar to me from my high school Arduino projects and Introduction to Electronics labs. Working with a familiar circuit allowed me to focus on learning schematic capture, footprint assignment, PCB layout, and manufacturing file generation.
 
 ## Circuit Design
 
