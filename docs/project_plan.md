@@ -13,9 +13,9 @@ experimental validation strategy for SmartBench V1.
 | Item | Design Baseline | Verification |
 | :--- | :--- | :--- |
 | Measurement | 1–5 V DC, ≤250 mA | Low-voltage prototype and current limit |
-| MCU | `ESP32-C3-DevKitM-1 V1.0` | Board model and preliminary dimensions documented in P1.02; exact module ordering suffix and electrical pinout verification pending |
-| Sensor | `DFRobot SEN0291 INA219`, nominal 10 mΩ shunt | Module and R010 marking inspected in P1.02; electrical testing and calibration pending; do not reuse 0.1 Ω calibration settings |
-| Display | `SSD1306` 128 × 64 I²C OLED, 3.3 V compatible | Physical pin labels and dimensions documented in P1.02; controller, address, pull-up configuration, and electrical compatibility remain to be verified |
+| MCU | `ESP32-C3-DevKitM-1 V1.0` | Board model and preliminary dimensions documented in P1.02; basic MCU operation and prototype I²C on GPIO4/GPIO5 verified in P2.01; exact module ordering suffix and final pin map pending |
+| Sensor | `DFRobot SEN0291 INA219`, nominal 10 mΩ shunt | Module and R010 marking inspected in P1.02; I²C address 0x45 verified in P2.01; measurement functionality and calibration pending; do not reuse 0.1 Ω calibration settings |
+| Display | `SSD1306` 128 × 64 I²C OLED, 3.3 V compatible | Physical pin labels and dimensions documented in P1.02; 3.3 V idle levels and I²C address 0x3C verified in P2.01; controller identity, pull-up topology, and display functionality remain pending |
 | Power | USB for MCU; separate current-limited supply for load | Review shared ground and keep positive supply rails separate |
 | PCB | Two-layer carrier board with plug-in modules | Verify footprints, antenna keepout, ERC/DRC, and Gerber files |
 | Sampling | 2 Hz (500 ms) | Verify timestamps, units, and missed samples |
@@ -23,7 +23,20 @@ experimental validation strategy for SmartBench V1.
 
 **CSV format:** `time_s,voltage_V,current_A,power_W`
 
-<sub>*Design and validation targets remain unchanged. Preliminary physical inspection is documented in [P1.02 Component Inspection](../learning/P1.02_Component_Inspection/README.md) and its [mechanical dimensions](../learning/P1.02_Component_Inspection/mechanical_dimensions.md). Electrical behavior, final PCB fit, and measurement accuracy remain unverified.*</sub>
+<sub>*Design and validation targets remain unchanged. Preliminary physical inspection is documented in [P1.02 Component Inspection](../learning/P1.02_Component_Inspection/README.md) and its [mechanical dimensions](../learning/P1.02_Component_Inspection/mechanical_dimensions.md). Basic multimeter operation and bench power supply CV/CC behavior have been verified in [P1.03 Basic Electrical Testing](../learning/P1.03_Electrical_Testing/README.md). Basic MCU and I²C communication are verified in [P2.01](../learning/P2.01_ESP32_I2C/README.md). INA219 measurements, OLED display functionality, independent current calibration, final PCB fit, and SmartBench measurement accuracy remain unverified.*</sub>
+
+### Verified Prototype Communication Configuration
+
+| Parameter | P2.01 Result |
+| :--- | :--- |
+| SDA / SCL | GPIO4 / GPIO5 |
+| I²C clock | 100 kHz (configured) |
+| Module supply and idle signal levels | Approximately 3.3 V |
+| INA219 7-bit address | `0x45` |
+| OLED 7-bit address | `0x3C` |
+| Additional external pull-up resistors | None used in the successful prototype scan |
+
+<sub>*Both devices repeatedly acknowledged their addresses on the shared bus. Final pin assignments and pull-up configuration will be verified during prototype acceptance (P2.05). See [P2.01](../learning/P2.01_ESP32_I2C/README.md) for measured resistance observations and test limitations.*</sub>
 
 ### Deferred Features
 
@@ -43,7 +56,7 @@ experimental validation strategy for SmartBench V1.
 | Phase | Deliverables |
 | :--- | :--- |
 | `P0` | Development environment, ESP32/C++, KiCad practice, repository setup, and component selection |
-| `P1` | Procurement, module inspection, tool safety, and soldering practice |
+| `P1` | Procurement, module inspection, tool safety, basic electrical testing, and soldering practice |
 | `P2` | Breadboard module testing, integrated firmware, pin map, and CSV output |
 | `P3` | Schematic, footprints, two-layer PCB, design review, Gerber files, and fabrication |
 | `P4` | MATLAB practice and measurement data analysis |

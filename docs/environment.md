@@ -3,7 +3,7 @@
 *SmartBench V1 — P0.01 Environment Setup*
 
 **Initial environment recorded:** December 18, 2026  
-**Last updated:** December 22, 2026
+**Last updated:** December 26, 2026
 
 I set up the following development environment before starting the firmware, PCB design, and data analysis stages of SmartBench.
 
@@ -37,8 +37,26 @@ This document records the initial P0.01 configuration and subsequent environment
 | Adafruit GFX Library | 2.0.1 |
 | Adafruit BusIO | 1.17.4 |
 | Wire | Provided by the ESP32 core |
+| Adafruit NeoPixel | 1.16.0 (added in P2.01 for RGB LED diagnostics) |
 
-<sub>*Library functionality with physical hardware remains subject to module testing.*</sub>
+<sub>*Wire communication was verified in P2.01. Physical INA219 and OLED functionality remains pending. Adafruit NeoPixel was installed for troubleshooting; the onboard RGB LED issue remains unresolved.*</sub>
+
+## Hardware Communication Verification (P2.01)
+
+**Recorded:** December 26, 2026
+
+| Item | Verified Configuration / Observation |
+| :--- | :--- |
+| Arduino IDE | 2.3.11 |
+| Arduino target | `ESP32C3 Dev Module` |
+| USB-to-UART bridge | CP2102N |
+| Windows driver | Silicon Labs CP210x VCP (installed version not recorded) |
+| Serial port | COM3 (test computer) |
+| Serial baud rate | 115200 |
+
+The CP210x driver resolved Windows Device Manager Error Code 28 and enabled firmware upload and serial communication. The physical MCU, GPIO output, and Wire library were exercised successfully. The onboard RGB LED remains unresolved following diagnostics with the built-in RGB function and Adafruit NeoPixel.
+
+See [P2.01 — ESP32 & I²C Communication](../learning/P2.01_ESP32_I2C/README.md) for the actual shared-bus configuration and test results.
 
 ## MATLAB Environment
 

@@ -13,6 +13,13 @@ Component specifications, pinouts, and electrical characteristics should be veri
 - [ESP32-C3-DevKitM-1 User Guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html)
 - [ESP32-C3-DevKitM-1 PCB Dimension Drawing (Rev 1.0)](https://dl.espressif.com/dl/schematics/PCB_ESP32-C3-DEVKITM-1_V1_20200915AA.pdf)
 
+- [Silicon Labs CP210x USB-to-UART VCP Drivers](https://www.silabs.com/software-and-tools/usb-to-uart-bridge-vcp-drivers)
+- [Adafruit NeoPixel Library](https://github.com/adafruit/Adafruit_NeoPixel) — RGB LED diagnostics in P2.01
+
+## Communication Protocols
+
+- [NXP UM10204 — I²C-bus Specification and User Manual (Rev. 7.0)](https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/other/18306/1/UM10204_I2CSpec.pdf)
+
 ## Sensors & Display
 
 - [Texas Instruments INA219 Datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf)
