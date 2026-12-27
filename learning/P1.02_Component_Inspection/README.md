@@ -77,7 +77,10 @@ Pin order: GND, VCC, SCL, SDA<br>
 </tr>
 </table>
 
-<sub>*Controller identity, operating voltage compatibility, and I²C address remain pending functional verification.*</sub>
+<sub>*At the time of inspection, controller identity, operating voltage compatibility, and I²C address remained pending functional verification.*</sub>
+
+> [!NOTE]
+> **Subsequent verification — December 26, 2026 (P2.01):** The INA219 and OLED acknowledged addresses `0x45` and `0x3C`, respectively, on the shared 3.3 V I²C prototype. See [P2.01](../P2.01_ESP32_I2C/README.md). OLED controller identity and display functionality, INA219 measurement functionality, and final pull-up configuration remain pending.
 
 ### Passive Components & Prototyping Materials
 
