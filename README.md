@@ -14,11 +14,11 @@ I am developing the system through component selection, circuit design, embedded
 ## Project Status & Roadmap
 
 > [!NOTE]
-> **In development — P1: Hardware Preparation**
+> **In development — P2: Module Testing & Firmware Integration**
 >
-> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement (P1.01) and component inspection (P1.02) are complete. Tool and safety checks and soldering practice remain pending.
+> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement (P1.01), component inspection (P1.02), and electrical testing (P1.03) are complete. Soldering practice (P1.04) remains pending. The first P2 milestone, ESP32 & I²C Communication (P2.01), is complete.
 >
-> SmartBench hardware has not yet been powered on or integrated. Measurement accuracy and final PCB performance remain unverified.
+> The ESP32-C3, INA219, and OLED have been connected on a shared I²C bus and both peripherals responded consistently. INA219 measurement functionality, OLED display functionality, integrated firmware, measurement accuracy, and final PCB performance remain unverified.
 
 <sub>*Last updated: December 26, 2026*</sub>
 
@@ -28,11 +28,11 @@ I am developing the system through component selection, circuit design, embedded
 - [x] `P0.02` — ESP32/C++ firmware experiments
 - [x] `P0.03` — KiCad PCB design practice
 - [x] `P0.04` — Repository setup and component pre-order preparation
-- [ ] `P1` — Procurement, hardware inspection, and soldering practice *(2/4 tasks complete)*
+- [ ] `P1` — Procurement, hardware inspection, electrical testing, and soldering practice *(3/4 tasks complete)*
 
 ### Hardware & Firmware Development
 
-- [ ] `P2` — Module testing and firmware integration
+- [ ] `P2` — Module testing and firmware integration *(1/5 tasks complete)*
 - [ ] `P3` — SmartBench PCB design and fabrication
 
 ### Analysis & Validation
@@ -65,7 +65,7 @@ I am developing the system through component selection, circuit design, embedded
 | Display | `SSD1306` · 128 × 64 I²C OLED | Real-time measurement display |
 | PCB | Custom two-layer carrier board | Hardware integration |
 
-<sub>*Final component specifications, pin assignments, I²C addresses, pull-up configurations, and calibration settings will be confirmed during hardware testing.*</sub>
+<sub>*The initial I²C communication configuration and detected device addresses are documented in [P2.01](learning/P2.01_ESP32_I2C/README.md). Final pin assignments, pull-up configurations, and calibration settings remain subject to prototype validation.*</sub>
 
 ### Planned Architecture
 
@@ -133,6 +133,14 @@ I received the core hardware, prototyping materials, and tools selected for Smar
 ### [`P1.02` — Component Inspection](learning/P1.02_Component_Inspection/README.md)
 
 I inspected the physical modules, verified available hardware specifications, and recorded mechanical dimensions to prepare for future carrier PCB design.
+
+### [`P1.03` — Basic Electrical Testing & Power Supply Verification](learning/P1.03_Electrical_Testing/README.md)
+
+I inspected my electrical testing equipment, measured the load resistors, and verified the DC power supply's CV/CC behavior and current-limiting function.
+
+### [`P2.01` — ESP32 & I²C Communication](learning/P2.01_ESP32_I2C/README.md)
+
+I verified basic ESP32-C3 operation on physical hardware, studied I²C communication, and successfully detected the INA219 and OLED individually and together on a shared I²C bus. This was my first integration of SmartBench's three core modules.
 
 ## Testing & Validation
 
