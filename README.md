@@ -16,11 +16,11 @@ I am developing the system through component selection, circuit design, embedded
 > [!NOTE]
 > **In development — P2: Module Testing & Firmware Integration**
 >
-> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement (P1.01), component inspection (P1.02), and electrical testing (P1.03) are complete. Soldering practice (P1.04) remains pending. The first P2 milestone, ESP32 & I²C Communication (P2.01), is complete.
+> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement (P1.01), component inspection (P1.02), and electrical testing (P1.03) are complete. Soldering practice (P1.04) remains pending. P2.01 (ESP32 & I²C Communication) and P2.02 (INA219 Current & Power Monitoring) are complete.
 >
-> The ESP32-C3, INA219, and OLED have been connected on a shared I²C bus and both peripherals responded consistently. INA219 measurement functionality, OLED display functionality, integrated firmware, measurement accuracy, and final PCB performance remain unverified.
+> The ESP32-C3, INA219, and OLED have been connected on a shared I²C bus and both peripherals responded consistently. Basic INA219 voltage, current, and power reporting has been verified, including a preliminary multimeter comparison. Intermittent calibration loss was observed and recovery through ESP32 reset was verified; its root cause remains unresolved. OLED display functionality, integrated firmware, formal measurement accuracy, and final PCB performance remain unverified.
 
-<sub>*Last updated: December 26, 2026*</sub>
+<sub>*Last updated: December 28, 2026*</sub>
 
 ### Preparation
 
@@ -32,7 +32,7 @@ I am developing the system through component selection, circuit design, embedded
 
 ### Hardware & Firmware Development
 
-- [ ] `P2` — Module testing and firmware integration *(1/5 tasks complete)*
+- [ ] `P2` — Module testing and firmware integration *(2/5 tasks complete)*
 - [ ] `P3` — SmartBench PCB design and fabrication
 
 ### Analysis & Validation
@@ -142,6 +142,10 @@ I inspected my electrical testing equipment, measured the load resistors, and ve
 
 I verified basic ESP32-C3 operation on physical hardware, studied I²C communication, and successfully detected the INA219 and OLED individually and together on a shared I²C bus. This was my first integration of SmartBench's three core modules.
 
+### [`P2.02` — INA219 Current & Power Monitoring](learning/P2.02_INA219/README.md)
+
+I studied the INA219 measurement principles, adapted the DFRobot Arduino example, and verified basic voltage, current, and power readings with a resistive load. I also investigated intermittent connections and calibration register loss, verified reset-based recovery, and performed a preliminary multimeter comparison.
+
 ## Testing & Validation
 
 ### Validation Targets
@@ -154,7 +158,7 @@ I verified basic ESP32-C3 operation on physical hardware, studied I²C communica
 | Data recording rate | $`\color{#2F81F7}{2\text{ Hz}}`$ |
 | Reference measurement | Independent digital multimeter |
 
-<sub>*These specifications are validation targets. Experimental results will be documented after physical hardware integration.*</sub>
+<sub>*These specifications are validation targets. Initial INA219 measurement results and a preliminary current comparison are documented in [P2.02](learning/P2.02_INA219/README.md). Formal calibration and independent accuracy and stability validation remain pending.*</sub>
 
 ### Planned Investigation
 
