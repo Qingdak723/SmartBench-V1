@@ -3,7 +3,7 @@
 *SmartBench V1 — P0.01 Environment Setup*
 
 **Initial environment recorded:** December 18, 2026  
-**Last updated:** December 26, 2026
+**Last updated:** December 28, 2026
 
 I set up the following development environment before starting the firmware, PCB design, and data analysis stages of SmartBench.
 
@@ -39,7 +39,7 @@ This document records the initial P0.01 configuration and subsequent environment
 | Wire | Provided by the ESP32 core |
 | Adafruit NeoPixel | 1.16.0 (added in P2.01 for RGB LED diagnostics) |
 
-<sub>*Wire communication was verified in P2.01. Physical INA219 and OLED functionality remains pending. Adafruit NeoPixel was installed for troubleshooting; the onboard RGB LED issue remains unresolved.*</sub>
+<sub>*Wire communication was verified in P2.01, and basic physical INA219 measurement functionality was verified in P2.02. OLED display functionality remains pending. Adafruit NeoPixel was installed for troubleshooting; the onboard RGB LED issue remains unresolved.*</sub>
 
 ## Hardware Communication Verification (P2.01)
 
@@ -57,6 +57,24 @@ This document records the initial P0.01 configuration and subsequent environment
 The CP210x driver resolved Windows Device Manager Error Code 28 and enabled firmware upload and serial communication. The physical MCU, GPIO output, and Wire library were exercised successfully. The onboard RGB LED remains unresolved following diagnostics with the built-in RGB function and Adafruit NeoPixel.
 
 See [P2.01 — ESP32 & I²C Communication](../learning/P2.01_ESP32_I2C/README.md) for the actual shared-bus configuration and test results.
+
+## INA219 Measurement Verification (P2.02)
+
+**Recorded:** December 28, 2026
+
+| Item | Verified Configuration / Observation |
+| :--- | :--- |
+| Sensor | DFRobot SEN0291 INA219 |
+| Driver library | DFRobot_INA219 v1.0.0 |
+| I²C configuration | GPIO4 / GPIO5, 100 kHz (configured), address 0x45 |
+| Serial baud rate | 115200 |
+| Default Calibration Register | 4096 (0x1000) |
+| Test loop delay | 1000 ms |
+| Manual linear calibration | Disabled |
+
+I adapted the official DFRobot Arduino example and verified basic voltage, current, and power reporting with a resistive load. Direct I²C register access was used to investigate intermittent calibration loss, and ESP32 reset was verified as a recovery method. The cause of the register loss remains unresolved. The test did not modify the third-party driver library or establish final measurement accuracy.
+
+See [P2.02 — INA219 Current & Power Monitoring](../learning/P2.02_INA219/README.md) for the experimental results and diagnostic code.
 
 ## MATLAB Environment
 
@@ -83,7 +101,7 @@ The warnings involved integer promotion when splitting a
 Compilation completed successfully, and I left the
 third-party library source code unchanged.
 
-<sub>*The effect of these warnings on physical sensor operation has not yet been evaluated.*</sub>
+<sub>*Basic physical sensor operation was subsequently verified in P2.02. The effect of these historical compiler warnings on measurement behavior has not been independently established.*</sub>
 
 ### MATLAB Verification
 
