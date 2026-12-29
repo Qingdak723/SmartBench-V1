@@ -11,7 +11,7 @@
 In this stage, I verified the OLED module and developed a dynamic display prototype for SmartBench.
 
 > [!NOTE]
-> **Validation scope:** Independent OLED operation was verified using simulated electrical data. Integration with the INA219 and live measurement display remain pending.
+> **Validation scope:** Independent OLED operation was verified using simulated electrical data during P2.03. Live INA219 display integration was subsequently verified in P2.04.
 
 ## Development Objective
 
@@ -87,6 +87,9 @@ This structure will allow me to connect the display to INA219 measurement data d
 
 The most useful part of this stage for me was learning how to update a display dynamically. I learned how to refresh numbers and graphics at a defined interval and applied my earlier experience with `millis()` to a physical display. This provides a foundation for presenting real-time electrical readings in SmartBench.
 
+> [!NOTE]
+> **Follow-up — December 29, 2026 (P2.04):** I integrated `displayData()` with live INA219 readings and verified the dashboard with a physical resistive load. The 500 ms display interval was retained. See [P2.04](../P2.04_Firmware_Integration/README.md).
+
 ## Related Documentation
 
 - [Main README](../../README.md)
@@ -96,3 +99,4 @@ The most useful part of this stage for me was learning how to update a display d
 - [P0.02 — ESP32 & C++ Fundamentals](../P0.02_ESP32_CPP/README.md)
 - [P2.01 — ESP32 & I2C Communication](../P2.01_ESP32_I2C/README.md)
 - [P2.02 — INA219 Current & Power Monitoring](../P2.02_INA219/README.md)
+- [P2.04 — Firmware Integration & CSV Data Logging](../P2.04_Firmware_Integration/README.md)
