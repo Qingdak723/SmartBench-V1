@@ -16,9 +16,9 @@ I am developing the system through component selection, circuit design, embedded
 > [!NOTE]
 > **In development — P2: Module Testing & Firmware Integration**
 >
-> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement (P1.01), component inspection (P1.02), and electrical testing (P1.03) are complete. Soldering practice (P1.04) remains pending. P2.01 (ESP32 & I²C Communication), P2.02 (INA219 Current & Power Monitoring), and P2.03 (OLED Display) are complete.
+> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement (P1.01), component inspection (P1.02), and electrical testing (P1.03) are complete. Soldering practice (P1.04) remains pending. P2.01 (ESP32 & I²C Communication), P2.02 (INA219 Current & Power Monitoring), P2.03 (OLED Display), and P2.04 (Firmware Integration & CSV Data Logging) are complete. P2.05 prototype acceptance and interface freezing remain pending.
 >
-> The ESP32-C3, INA219, and OLED have been connected on a shared I²C bus and both peripherals responded consistently. Basic INA219 voltage, current, and power reporting has been verified, including a preliminary multimeter comparison. Intermittent calibration loss was observed and recovery through ESP32 reset was verified; its root cause remains unresolved. Independent OLED display functionality has been verified with simulated electrical data, including a 500 ms refresh interval and a dashboard prototype. Integrated sensor-to-display firmware, formal measurement accuracy, and final PCB performance remain unverified.
+> The ESP32-C3, INA219, and OLED now operate together on a shared I²C bus. Live voltage, current, and calculated power display and serial CSV output were verified at 2 Hz over a 30-second dynamic voltage test (61 samples, no missing samples). Alternating A/B tests supported retaining an additional calibration-register read as a temporary firmware workaround for the load-power-cycle measurement issue; its root cause remains unresolved. Final cold start, load supply power cycle, and ESP32 reset checks passed. Formal measurement accuracy, long-term stability, final pin map, and PCB performance remain unverified.
 
 <sub>*Last updated: December 29, 2026*</sub>
 
@@ -32,7 +32,7 @@ I am developing the system through component selection, circuit design, embedded
 
 ### Hardware & Firmware Development
 
-- [ ] `P2` — Module testing and firmware integration *(3/5 tasks complete)*
+- [ ] `P2` — Module testing and firmware integration *(4/5 tasks complete)*
 - [ ] `P3` — SmartBench PCB design and fabrication
 
 ### Analysis & Validation
@@ -92,11 +92,11 @@ The following tools are used throughout SmartBench development:
 - **KiCad** — Schematic and PCB design
 - **MATLAB** — Measurement data analysis
 
-The current firmware exercises can be compiled in Arduino IDE, and the MATLAB analysis scripts can be executed using the provided simulated measurement data.
+The [integrated prototype firmware and operating instructions](learning/P2.04_Firmware_Integration/README.md) are available for Arduino IDE. The P4.01 MATLAB exercises use simulated measurements; the [real P2.04 measurement dataset](learning/P2.04_Firmware_Integration/data/P2.04_csv_data.csv) is available for subsequent P4.02 analysis.
 
 See the [Development Environment](docs/environment.md) for software versions, dependencies, and configuration details.
 
-<sub>*Physical hardware setup and operating instructions will be added after system integration and validation.*</sub>
+<sub>*Prototype wiring and operation are documented in P2.04. Final interface assignments and PCB assembly instructions remain subject to P2.05 and later validation.*</sub>
 
 ## Project Motivation
 
@@ -150,6 +150,10 @@ I studied the INA219 measurement principles, adapted the DFRobot Arduino example
 
 I verified the SSD1306 OLED module, learned how to update numerical data and graphics dynamically, and developed a SmartBench dashboard prototype using simulated voltage, current, and power readings.
 
+### [`P2.04` — Firmware Integration & CSV Data Logging](learning/P2.04_Firmware_Integration/README.md)
+
+I independently combined the INA219 and OLED firmware, developed a real-time dashboard and timestamped CSV logging, and used A/B testing to investigate a recurring measurement fault. I verified 2 Hz acquisition with 61 real samples over a 30-second dynamic voltage experiment and completed the final functional checks.
+
 ## Testing & Validation
 
 ### Validation Targets
@@ -162,7 +166,7 @@ I verified the SSD1306 OLED module, learned how to update numerical data and gra
 | Data recording rate | $`\color{#2F81F7}{2\text{ Hz}}`$ |
 | Reference measurement | Independent digital multimeter |
 
-<sub>*These specifications are validation targets. Initial INA219 measurement results and a preliminary current comparison are documented in [P2.02](learning/P2.02_INA219/README.md). Formal calibration and independent accuracy and stability validation remain pending.*</sub>
+<sub>*These specifications are validation targets. Initial INA219 measurement results and a preliminary current comparison are documented in [P2.02](learning/P2.02_INA219/README.md). Short-term 2 Hz acquisition and live display verification are documented in [P2.04](learning/P2.04_Firmware_Integration/README.md). Formal calibration and independent accuracy and stability validation remain pending.*</sub>
 
 ### Planned Investigation
 
