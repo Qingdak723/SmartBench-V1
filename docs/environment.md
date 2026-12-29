@@ -40,7 +40,7 @@ This document records the initial P0.01 configuration and subsequent environment
 | Wire | Provided by the ESP32 core |
 | Adafruit NeoPixel | 1.16.0 (added in P2.01 for RGB LED diagnostics) |
 
-<sub>*Wire communication was verified in P2.01, and basic physical INA219 measurement functionality was verified in P2.02. Independent OLED display functionality was verified in P2.03 using U8g2 and simulated data. Adafruit NeoPixel was installed for troubleshooting; the onboard RGB LED issue remains unresolved.*</sub>
+<sub>*Wire communication was verified in P2.01, and basic physical INA219 measurement functionality was verified in P2.02. Independent OLED display functionality was verified in P2.03 using U8g2 and simulated data. P2.04 verified integrated operation using Wire, DFRobot_INA219, and U8g2. Adafruit NeoPixel was installed for troubleshooting; the onboard RGB LED issue remains unresolved.*</sub>
 
 ## Hardware Communication Verification (P2.01)
 
@@ -90,9 +90,26 @@ See [P2.02 — INA219 Current & Power Monitoring](../learning/P2.02_INA219/READM
 | Buffer mode | Full Buffer |
 | Display update interval | 500 ms (2 Hz) |
 
-I verified static text, dynamic numerical display, and a dashboard prototype using simulated electrical data. The U8g2 configuration explicitly specifies the I²C pins used in P2.01. Integration with live INA219 readings remains pending.
+I verified static text, dynamic numerical display, and a dashboard prototype using simulated electrical data. The U8g2 configuration explicitly specifies the I²C pins used in P2.01. Live INA219 display integration was subsequently verified in P2.04.
 
 See [P2.03 — OLED Display](../learning/P2.03_OLED/README.md) for the tested sketches and hardware photographs.
+
+## Integrated Firmware Verification (P2.04)
+
+**Recorded:** December 29, 2026
+
+| Item | Verified Configuration / Observation |
+| :--- | :--- |
+| Arduino target | `ESP32C3 Dev Module` |
+| Libraries | Wire, DFRobot_INA219, U8g2 (existing dependencies) |
+| Shared I2C configuration | GPIO4 / GPIO5, 100 kHz (configured), INA219 0x45, OLED 0x3C |
+| Serial baud rate | 115200 |
+| Sampling & display update interval | 500 ms |
+| CSV timing | Relative to first sample; 61 samples over 30 s, no missing samples |
+
+I integrated the previously tested libraries into a single firmware sketch. The live OLED dashboard, serial CSV output, and final cold start, load power cycle, and ESP32 reset checks passed. The final program retains a direct read of the INA219 Calibration Register as a temporary workaround; no driver library modification or new dependency was introduced. The existing historical software configuration is retained.
+
+See [P2.04 — Firmware Integration & CSV Data Logging](../learning/P2.04_Firmware_Integration/README.md) for the final sketch and results.
 
 ## MATLAB Environment
 
