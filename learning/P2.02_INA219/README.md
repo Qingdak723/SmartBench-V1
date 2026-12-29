@@ -224,6 +224,9 @@ The hardware troubleshooting experience was especially valuable. By combining ci
 
 Next, I will verify the OLED module and prepare for integrated SmartBench firmware development.
 
+> [!NOTE]
+> **Follow-up — December 29, 2026 (P2.04):** During integrated firmware development, I reproduced the load-power-cycle measurement issue and compared versions with and without an additional read of the Calibration Register. A failed both trials and B passed both trials. I retained the read as a temporary workaround; the root cause remains unresolved. See [P2.04](../P2.04_Firmware_Integration/README.md).
+
 ## Related Documentation
 
 - [Main README](../../README.md)
@@ -232,3 +235,4 @@ Next, I will verify the OLED module and prepare for integrated SmartBench firmwa
 - [Technical References](../../docs/references.md)
 - [P2.01 — ESP32 & I²C Communication](../P2.01_ESP32_I2C/README.md)
 - [P1.03 — Basic Electrical Testing & Power Supply Verification](../P1.03_Electrical_Testing/README.md)
+- [P2.04 — Firmware Integration & CSV Data Logging](../P2.04_Firmware_Integration/README.md)
