@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 552" width="1080" height="552" role="img" aria-labelledby="title desc">
+<title id="title">SmartBench V1 — Prototype wiring</title>
+<desc id="desc">ESP32-C3, INA219, and OLED share 3.3 V, ground, GPIO4 SDA and GPIO5 SCL. An independent current-limited DC supply connects through INA219 VIN plus and VIN minus to the resistive load and common ground. Logic and load positive rails are separate.</desc>
+<rect width="1080" height="552" rx="14" fill="#ffffff"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#172033">
+<text x="40" y="40" font-size="22" font-weight="700">SmartBench V1 — Prototype wiring</text>
+<text x="40" y="64" font-size="13" fill="#475569">Logical connections · P2.05 · December 29, 2026</text>
+<g fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2">
+<rect x="40" y="84" width="245" height="102" rx="8"/>
+<rect x="330" y="84" width="245" height="102" rx="8"/>
+<rect x="620" y="84" width="245" height="102" rx="8"/>
+</g>
+<g text-anchor="middle">
+<text x="162" y="110" font-size="16" font-weight="700">ESP32-C3</text>
+<text x="162" y="131" font-size="12" fill="#475569">USB powered</text>
+<text x="452" y="110" font-size="16" font-weight="700">INA219</text>
+<text x="452" y="131" font-size="12" fill="#475569">0x45 · SEN0291</text>
+<text x="742" y="110" font-size="16" font-weight="700">OLED</text>
+<text x="742" y="131" font-size="12" fill="#475569">0x3C · SSD1306-compatible</text>
+<g font-size="11" font-weight="600">
+<text x="78" y="174">3V3</text><text x="133" y="174">GND</text><text x="190" y="174">GPIO4</text><text x="247" y="174">GPIO5</text>
+<text x="368" y="174">VCC</text><text x="423" y="174">GND</text><text x="480" y="174">SDA</text><text x="537" y="174">SCL</text>
+<text x="658" y="174">VCC</text><text x="713" y="174">GND</text><text x="770" y="174">SDA</text><text x="827" y="174">SCL</text>
+</g>
+</g>
+<g stroke-width="2.5" fill="none" stroke-linecap="round">
+<path d="M40 222 H895 M78 186 V222 M368 186 V222 M658 186 V222" stroke="#c2413d"/>
+<path d="M40 252 H895 M133 186 V252 M423 186 V252 M713 186 V252" stroke="#475569"/>
+<path d="M40 282 H895 M190 186 V282 M480 186 V282 M770 186 V282" stroke="#16803c"/>
+<path d="M40 312 H895 M247 186 V312 M537 186 V312 M827 186 V312" stroke="#2563eb"/>
+</g>
+<g fill="#c2413d"><circle cx="78" cy="222" r="4"/><circle cx="368" cy="222" r="4"/><circle cx="658" cy="222" r="4"/></g>
+<g fill="#475569"><circle cx="133" cy="252" r="4"/><circle cx="423" cy="252" r="4"/><circle cx="713" cy="252" r="4"/></g>
+<g fill="#16803c"><circle cx="190" cy="282" r="4"/><circle cx="480" cy="282" r="4"/><circle cx="770" cy="282" r="4"/></g>
+<g fill="#2563eb"><circle cx="247" cy="312" r="4"/><circle cx="537" cy="312" r="4"/><circle cx="827" cy="312" r="4"/></g>
+<g font-size="12" font-weight="700"><text x="907" y="226" fill="#c2413d">3V3</text><text x="907" y="256" fill="#475569">GND</text><text x="907" y="286" fill="#16803c">I2C_SDA</text><text x="907" y="316" fill="#2563eb">I2C_SCL</text></g>
+<text x="40" y="338" font-size="11" fill="#475569">Dots identify connected junctions; undotted line crossings are separate nets.</text>
+<line x1="40" y1="354" x2="1040" y2="354" stroke="#dbe2ea"/>
+<text x="40" y="383" font-size="16" font-weight="700">Independent load circuit</text>
+<g fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2">
+<rect x="40" y="405" width="186" height="92" rx="8"/>
+<rect x="315" y="405" width="230" height="50" rx="8"/>
+<rect x="650" y="405" width="174" height="50" rx="8"/>
+</g>
+<g font-size="12" text-anchor="middle"><text x="133" y="429" font-weight="700">DC supply</text><text x="133" y="447" fill="#475569">Current-limited</text><text x="430" y="435" font-weight="700">INA219 shunt</text><text x="737" y="435" font-weight="700">Resistive load</text></g>
+<g font-size="11" fill="#475569"><text x="236" y="420">DC+</text><text x="277" y="420">VIN+</text><text x="550" y="420">VIN−</text><text x="236" y="485">DC−</text></g>
+<g stroke="#b45309" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M226 430 H315 M545 430 H650 M824 430 H909 V477"/></g>
+<path d="M226 477 H1000" fill="none" stroke="#475569" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="909" cy="477" r="4" fill="#475569"/>
+<text x="1000" y="498" font-size="12" text-anchor="end" font-weight="700" fill="#475569">Common GND</text>
+<text x="40" y="531" font-size="12" font-weight="600" fill="#475569">Keep USB/logic and load supply positive rails separate. Ground is shared.</text>
+</g>
+</svg>
