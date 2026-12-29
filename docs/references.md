@@ -25,7 +25,9 @@ Component specifications, pinouts, and electrical characteristics should be veri
 - [Texas Instruments INA219 Datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf)
 - [DFRobot SEN0291 — Official Product Wiki](https://wiki.dfrobot.com/sen0291/)
 - [DFRobot INA219 Arduino Library](https://github.com/DFRobot/DFRobot_INA219)
-- [Adafruit SSD1306 Library](https://github.com/adafruit/Adafruit_SSD1306)
+- [Adafruit SSD1306 Library](https://github.com/adafruit/Adafruit_SSD1306) — initial environment reference
+- [U8g2 Arduino Library](https://github.com/olikraus/U8g2_Arduino) — display library used in P2.03
+- [U8g2 Function Reference](https://github.com/olikraus/u8g2/wiki/u8g2reference)
 - [Adafruit INA219 PCB Design Reference](https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB)
 
 <sub>*The Adafruit INA219 PCB uses a different shunt resistance and is included as a design reference only.*</sub>

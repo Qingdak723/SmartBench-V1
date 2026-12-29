@@ -2,7 +2,7 @@
 
 *SmartBench V1 — Design Requirements and Experimental Plan*
 
-**Last updated:** December 28, 2026
+**Last updated:** December 29, 2026
 
 This document defines the planned system specifications,
 development phases, hardware requirements, and
@@ -15,7 +15,7 @@ experimental validation strategy for SmartBench V1.
 | Measurement | 1–5 V DC, ≤250 mA | Low-voltage prototype and current limit |
 | MCU | `ESP32-C3-DevKitM-1 V1.0` | Board model and preliminary dimensions documented in P1.02; basic MCU operation and prototype I²C on GPIO4/GPIO5 verified in P2.01; exact module ordering suffix and final pin map pending |
 | Sensor | `DFRobot SEN0291 INA219`, nominal 10 mΩ shunt | Module and R010 marking inspected in P1.02; I²C address 0x45 verified in P2.01; basic voltage, current, and power reporting verified in P2.02; formal calibration and independent accuracy validation pending; do not reuse 0.1 Ω calibration settings |
-| Display | `SSD1306` 128 × 64 I²C OLED, 3.3 V compatible | Physical pin labels and dimensions documented in P1.02; 3.3 V idle levels and I²C address 0x3C verified in P2.01; controller identity, pull-up topology, and display functionality remain pending |
+| Display | `SSD1306` 128 × 64 I²C OLED, 3.3 V compatible | Physical pin labels and dimensions documented in P1.02; 3.3 V idle levels and I²C address 0x3C verified in P2.01; SSD1306-compatible display operation verified in P2.03 using U8g2; exact controller identity, pull-up topology, and live INA219 display integration remain pending |
 | Power | USB for MCU; separate current-limited supply for load | Review shared ground and keep positive supply rails separate |
 | PCB | Two-layer carrier board with plug-in modules | Verify footprints, antenna keepout, ERC/DRC, and Gerber files |
 | Sampling | 2 Hz (500 ms) | Verify timestamps, units, and missed samples |
@@ -23,7 +23,7 @@ experimental validation strategy for SmartBench V1.
 
 **CSV format:** `time_s,voltage_V,current_A,power_W`
 
-<sub>*Design and validation targets remain unchanged. Preliminary physical inspection is documented in [P1.02 Component Inspection](../learning/P1.02_Component_Inspection/README.md) and its [mechanical dimensions](../learning/P1.02_Component_Inspection/mechanical_dimensions.md). Basic multimeter operation and bench power supply CV/CC behavior have been verified in [P1.03 Basic Electrical Testing](../learning/P1.03_Electrical_Testing/README.md). Basic MCU and I²C communication are verified in [P2.01](../learning/P2.01_ESP32_I2C/README.md). Basic INA219 measurements and a preliminary multimeter comparison are documented in [P2.02](../learning/P2.02_INA219/README.md). OLED display functionality, formal calibration, independent accuracy validation, and final PCB fit remain pending.*</sub>
+<sub>*Design and validation targets remain unchanged. Preliminary physical inspection is documented in [P1.02 Component Inspection](../learning/P1.02_Component_Inspection/README.md) and its [mechanical dimensions](../learning/P1.02_Component_Inspection/mechanical_dimensions.md). Basic multimeter operation and bench power supply CV/CC behavior have been verified in [P1.03 Basic Electrical Testing](../learning/P1.03_Electrical_Testing/README.md). Basic MCU and I²C communication are verified in [P2.01](../learning/P2.01_ESP32_I2C/README.md). Basic INA219 measurements and a preliminary multimeter comparison are documented in [P2.02](../learning/P2.02_INA219/README.md). Independent OLED operation and the simulated-data dashboard are documented in [P2.03](../learning/P2.03_OLED/README.md). Live sensor-to-display integration, formal calibration, independent accuracy validation, and final PCB fit remain pending.*</sub>
 
 ### Verified Prototype Communication Configuration
 
@@ -41,6 +41,10 @@ experimental validation strategy for SmartBench V1.
 ### INA219 Measurement Status
 
 Basic load measurement and register-level diagnostic testing were performed in [P2.02](../learning/P2.02_INA219/README.md). Intermittent Calibration Register loss was observed; ESP32 reset restored normal reporting. The cause remains unresolved and a firmware recovery mechanism may be evaluated during prototype integration. The P6 calibration procedure, design targets, and independent validation plan remain unchanged.
+
+### OLED Display Status
+
+Independent OLED operation was verified in [P2.03](../learning/P2.03_OLED/README.md), including static text, dynamic display, and a voltage, current, and power dashboard using simulated data. The display update interval was 500 ms. Integrated measurement sampling, live sensor-data display, and final prototype acceptance remain pending.
 
 ### Deferred Features
 

@@ -3,7 +3,7 @@
 *SmartBench V1 — P0.01 Environment Setup*
 
 **Initial environment recorded:** December 18, 2026  
-**Last updated:** December 28, 2026
+**Last updated:** December 29, 2026
 
 I set up the following development environment before starting the firmware, PCB design, and data analysis stages of SmartBench.
 
@@ -33,13 +33,14 @@ This document records the initial P0.01 configuration and subsequent environment
 | Library | Version |
 | :--- | :--- |
 | DFRobot_INA219 | 1.0.0 |
-| Adafruit SSD1306 | 2.5.18 |
+| Adafruit SSD1306 | 2.5.18 (initial environment; not used in P2.03) |
+| U8g2 | 2.36.19 (installed and verified in P2.03) |
 | Adafruit GFX Library | 2.0.1 |
 | Adafruit BusIO | 1.17.4 |
 | Wire | Provided by the ESP32 core |
 | Adafruit NeoPixel | 1.16.0 (added in P2.01 for RGB LED diagnostics) |
 
-<sub>*Wire communication was verified in P2.01, and basic physical INA219 measurement functionality was verified in P2.02. OLED display functionality remains pending. Adafruit NeoPixel was installed for troubleshooting; the onboard RGB LED issue remains unresolved.*</sub>
+<sub>*Wire communication was verified in P2.01, and basic physical INA219 measurement functionality was verified in P2.02. Independent OLED display functionality was verified in P2.03 using U8g2 and simulated data. Adafruit NeoPixel was installed for troubleshooting; the onboard RGB LED issue remains unresolved.*</sub>
 
 ## Hardware Communication Verification (P2.01)
 
@@ -75,6 +76,23 @@ See [P2.01 — ESP32 & I²C Communication](../learning/P2.01_ESP32_I2C/README.md
 I adapted the official DFRobot Arduino example and verified basic voltage, current, and power reporting with a resistive load. Direct I²C register access was used to investigate intermittent calibration loss, and ESP32 reset was verified as a recovery method. The cause of the register loss remains unresolved. The test did not modify the third-party driver library or establish final measurement accuracy.
 
 See [P2.02 — INA219 Current & Power Monitoring](../learning/P2.02_INA219/README.md) for the experimental results and diagnostic code.
+
+## OLED Display Verification (P2.03)
+
+**Recorded:** December 29, 2026
+
+| Item | Verified Configuration / Observation |
+| :--- | :--- |
+| Display | SSD1306 128 × 64 OLED |
+| Library | U8g2 v2.36.19 |
+| I²C address | 0x3C |
+| SDA / SCL | GPIO4 / GPIO5 |
+| Buffer mode | Full Buffer |
+| Display update interval | 500 ms (2 Hz) |
+
+I verified static text, dynamic numerical display, and a dashboard prototype using simulated electrical data. The U8g2 configuration explicitly specifies the I²C pins used in P2.01. Integration with live INA219 readings remains pending.
+
+See [P2.03 — OLED Display](../learning/P2.03_OLED/README.md) for the tested sketches and hardware photographs.
 
 ## MATLAB Environment
 
