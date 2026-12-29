@@ -84,7 +84,7 @@ Pin order: GND, VCC, SCL, SDA<br>
 
 ### Passive Components & Prototyping Materials
 
-I checked the load resistors, current-limiting resistors, and materials needed for prototyping and soldering practice.
+I checked the load resistors, current-limiting resistors, and prototyping materials.
 
 <table>
 <tr>
@@ -160,7 +160,7 @@ This stage was my first experience collecting real hardware dimensions for PCB d
 
 I also learned how indirect measurement methods can help solve practical measurement challenges. These measurements will support my future PCB design work and help me verify that the physical modules can be properly installed on the carrier board.
 
-My next steps are to complete the tool and safety checks, practice soldering, and begin electrical testing of the individual modules.
+My next steps are to complete the tool and safety checks and begin electrical testing of the individual modules.
 
 ## Related Documentation
 

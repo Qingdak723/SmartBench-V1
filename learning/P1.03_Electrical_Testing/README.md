@@ -129,7 +129,7 @@ This stage gave me more opportunities to use familiar instruments independently.
 
 I also learned to pay more attention to measurement accuracy when comparing instrument readings with calculated values. These checks will be useful when I begin integrating and testing the SmartBench modules.
 
-Next, I will practice basic soldering techniques and prepare the electrical connections needed for assembly.
+Next, I will begin testing the individual hardware modules and prepare the electrical connections for assembly.
 
 ## Related Documentation
 

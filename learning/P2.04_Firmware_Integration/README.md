@@ -155,7 +155,10 @@ The experiment verified that the integrated system could track changing electric
 | ESP32 Reset & Timestamp Restart | Passed |
 | 2 Hz Sampling & CSV Output | Passed |
 
-Formal calibration, independent accuracy validation, and extended stability testing will be conducted in later development stages. Final prototype acceptance and interface freezing remain part of P2.05.
+Formal calibration, independent accuracy validation, and extended stability testing will be conducted in later development stages. Final prototype acceptance and interface freezing were scheduled for P2.05.
+
+> [!NOTE]
+> **Follow-up — December 29, 2026 (P2.05):** Functional acceptance with 100 Ω and 47 Ω loads and electrical interface freezing were completed in [P2.05](../P2.05_Prototype_Acceptance/README.md). The firmware and its original measured CSV are retained unchanged. Formal validation remains scheduled for P6.
 
 ## Reflection
 
@@ -175,3 +178,4 @@ Writing and debugging the code myself reinforced my understanding of these conce
 - [P2.02 — INA219 Current & Power Monitoring](../P2.02_INA219/README.md)
 - [P2.03 — OLED Display](../P2.03_OLED/README.md)
 - [P4.01 — MATLAB Analysis](../P4.01_MATLAB_Practice/README.md)
+- [P2.05 — Prototype Acceptance & Interface Freeze](../P2.05_Prototype_Acceptance/README.md)

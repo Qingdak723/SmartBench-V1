@@ -224,7 +224,9 @@ Another important milestone was integrating the ESP32-C3, INA219, and OLED for t
 Next, I will independently verify the measurement functionality of the INA219 and the display functionality of the OLED.
 
 > [!NOTE]
-> **Follow-up — December 29, 2026 (P2.04):** The shared-bus configuration was subsequently reused successfully for [P2.04 integrated measurement and display](../P2.04_Firmware_Integration/README.md). Final pin assignments and pull-up topology still require P2.05 acceptance.
+> **Follow-up — December 29, 2026 (P2.04):** The shared-bus configuration was subsequently reused successfully for [P2.04 integrated measurement and display](../P2.04_Firmware_Integration/README.md). At that stage, final pin assignments were still awaiting P2.05 acceptance.
+>
+> **Follow-up — December 29, 2026 (P2.05):** GPIO4/SDA, GPIO5/SCL, and the prototype supply and ground connections were confirmed in the [P2.05 pin map](../P2.05_Prototype_Acceptance/pin_map.md). Exact pull-up topology remains subject to P3 review.
 
 ## Related Documentation
 
@@ -236,3 +238,4 @@ Next, I will independently verify the measurement functionality of the INA219 an
 - [P1.02 — Component Inspection](../P1.02_Component_Inspection/README.md)
 - [P1.03 — Basic Electrical Testing & Power Supply Verification](../P1.03_Electrical_Testing/README.md)
 - [P2.04 — Firmware Integration & CSV Data Logging](../P2.04_Firmware_Integration/README.md)
+- [P2.05 — Prototype Acceptance & Interface Freeze](../P2.05_Prototype_Acceptance/README.md)
