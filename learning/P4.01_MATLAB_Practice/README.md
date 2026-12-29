@@ -170,9 +170,13 @@ For SmartBench, my next goal is to apply this workflow to real hardware measurem
 
 <sub>*These improvements are planned for future development. The P4.01 scripts and generated results remain unchanged.*</sub>
 
+> [!NOTE]
+> **Follow-up — December 29, 2026 (P2.04):** P2.04 produced the first real [30-second SmartBench CSV dataset](../P2.04_Firmware_Integration/data/P2.04_csv_data.csv) with 61 samples at 2 Hz. The dataset is available for P4.02; the P4.01 simulations and scripts remain unchanged.
+
 ## Related Documentation
 
 - [SmartBench V1 — Main README](../../README.md)
 - [Development Environment](../../docs/environment.md)
 - [Project Specification & Roadmap](../../docs/project_plan.md)
 - [Technical References](../../docs/references.md)
+- [P2.04 — Firmware Integration & CSV Data Logging](../P2.04_Firmware_Integration/README.md)
