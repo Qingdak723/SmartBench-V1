@@ -3,7 +3,7 @@
 *SmartBench V1 — P0.01 Environment Setup*
 
 **Initial environment recorded:** December 18, 2026  
-**Last updated:** December 29, 2026
+**Last updated:** December 30, 2026
 
 I set up the following development environment before starting the firmware, PCB design, and data analysis stages of SmartBench.
 
@@ -110,6 +110,32 @@ See [P2.03 — OLED Display](../learning/P2.03_OLED/README.md) for the tested sk
 I integrated the previously tested libraries into a single firmware sketch. The live OLED dashboard, serial CSV output, and final cold start, load power cycle, and ESP32 reset checks passed. The final program retains a direct read of the INA219 Calibration Register as a temporary workaround; no driver library modification or new dependency was introduced. The existing historical software configuration is retained.
 
 See [P2.04 — Firmware Integration & CSV Data Logging](../learning/P2.04_Firmware_Integration/README.md) for the final sketch and results.
+
+## Schematic Design & Verification (P3.01)
+
+**Recorded:** December 29, 2026
+
+| Item | Verified Configuration / Observation |
+| :--- | :--- |
+| KiCad | 10.0; Eeschema 10.0.9 recorded by exported netlist |
+| Project | SmartBench_V1 carrier schematic |
+| Verification | KiCad ERC and independent CLI ERC/netlist export |
+| Result | 0 errors, 0 warnings; seven functional nets cross-checked |
+
+The original KiCad 10.0 environment record is retained. No new software dependency was introduced. See [P3.01 — Formal Schematic Design](../learning/P3.01_Formal_Schematic/README.md) for the schematic and validation artifacts.
+
+## PCB Layout & DRC Verification (P3.03)
+
+**Recorded:** December 30, 2026
+
+| Item | Verified Configuration / Observation |
+| :--- | :--- |
+| KiCad | 10.0; CLI version 10.0.9 |
+| Project footprint library | `SmartBench.pretty`, registered in `fp-lib-table` using `${KIPRJMOD}` |
+| Verification | PCB Editor GUI DRC; CLI DRC with zone refill and schematic parity |
+| Result | 0 errors, 0 warnings, 0 unconnected items, 0 schematic parity issues |
+
+No new software dependency was introduced. See [P3.03 — Dual-Layer PCB Layout](../learning/P3.03_PCB_Layout/README.md) and the [DRC report](../learning/P3.03_PCB_Layout/validation/drc_report.txt). Physical footprint fit and the manufacturing review remain pending.
 
 ## MATLAB Environment
 

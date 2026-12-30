@@ -35,6 +35,7 @@ Component specifications, pinouts, and electrical characteristics should be veri
 ## PCB & Manufacturing
 
 - [KiCad Getting Started Guide](https://docs.kicad.org/master/en/getting_started_in_kicad/getting_started_in_kicad.html)
+- [KiCad 10.0 Schematic Editor Documentation](https://docs.kicad.org/10.0/en/eeschema/eeschema.html) — schematic editing and ERC reference used in P3.01
 - [JLCPCB](https://www.jlc.com/)
 
 ## Data Analysis
