@@ -11,7 +11,7 @@
 I designed the formal schematic for SmartBench V1 based on the electrical interfaces frozen in [P2.05](../P2.05_Prototype_Acceptance/README.md). The design integrates the three core modules and includes input protection, optional pull-up resistors, decoupling capacitors, and test points.
 
 > [!NOTE]
-> The schematic, ERC, and logical net connections have been verified. Final component selection, footprint fit, PCB layout, and physical hardware validation remain pending.
+> At P3.01, the schematic, ERC, and logical net connections were verified. Final component selection, footprint fit, PCB layout, and physical hardware validation were pending at that stage. The later [P3.03 PCB layout](../P3.03_PCB_Layout/README.md) is digitally complete; physical verification remains pending.
 
 ## Development Objective
 
@@ -27,7 +27,7 @@ Before this stage, my PCB design experience was mainly limited to the simple LED
 | [ERC report](validation/erc_report.txt) | Final electrical rules check |
 | [Netlist](validation/netlist.xml) | Exported connectivity used for the final cross-check |
 
-Open the project in KiCad 10.0 and launch the Schematic Editor to inspect the design. See the [development environment](../../docs/environment.md) for the project software configuration. The PCB file is an initial, empty project scaffold at this milestone.
+Open the project in KiCad 10.0 and launch the Schematic Editor to inspect the design. See the [development environment](../../docs/environment.md) for the project software configuration. The PCB file was an empty project scaffold at P3.01. The same project now contains the routed board documented in [P3.03](../P3.03_PCB_Layout/README.md).
 
 ## Development Process
 
@@ -84,7 +84,7 @@ I added one 100 nF decoupling capacitor for each peripheral's 3.3 V supply inter
 | C1 | 100 nF | Near the INA219 power pins |
 | C2 | 100 nF | Near the OLED power pins |
 
-Both capacitors are intended for normal assembly and connect between 3V3 and GND. Their physical placement will be determined during layout. The onboard decoupling configurations and the effect of the additional carrier capacitors remain to be verified.
+Both capacitors are intended for normal assembly and connect between 3V3 and GND. Their physical placement was determined during P3.03. The final digital layout places C1 near J2 (OLED) and C2 near J1 (INA219); both remain connected between 3V3 and GND. The table above records the original P3.01 placement intention. The onboard decoupling configurations and the effect of the additional carrier capacitors remain to be verified.
 
 ### 5. Test Points
 
@@ -108,7 +108,7 @@ I marked the unused ESP32 pins with No Connect flags and ran the electrical rule
 
 ![Final SmartBench V1 schematic](figures/SmartBench_V1.svg)
 
-<sub>*Final schematic exported directly from the saved KiCad project; the board layout is still pending.*</sub>
+<sub>*Final schematic exported directly from the saved KiCad project; the board layout was pending at the time of this schematic export.*</sub>
 
 ## Results & Validation
 
@@ -143,3 +143,4 @@ Next, I will verify the component dimensions, select the remaining parts, and as
 - [Project Specification & Roadmap](../../docs/project_plan.md)
 - [Technical References](../../docs/references.md)
 - [P2.05 Prototype Pin Map](../P2.05_Prototype_Acceptance/pin_map.md)
+- [P3.03 PCB Layout](../P3.03_PCB_Layout/README.md)
