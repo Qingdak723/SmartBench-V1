@@ -50,4 +50,4 @@ The electrical interfaces will serve as the design baseline for P3. Detailed con
 With the breadboard prototype verified and its electrical interfaces confirmed, I have completed P2 and am ready to begin the carrier PCB design.
 
 > [!NOTE]
-> **Follow-up — December 29, 2026 (P3.01):** The [formal carrier schematic](../P3.01_Formal_Schematic/README.md) has been completed using the frozen prototype interfaces. The final schematic passed ERC with 0 errors and 0 warnings, and its seven functional nets were cross-checked. Footprint fit and physical validation remain pending.
+> **Follow-up — December 29, 2026 (P3.01):** The [formal carrier schematic](../P3_PCB_Design/README.md) has been completed using the frozen prototype interfaces. The final schematic passed ERC with 0 errors and 0 warnings, and its seven functional nets were cross-checked. Footprint fit and physical validation remain pending.

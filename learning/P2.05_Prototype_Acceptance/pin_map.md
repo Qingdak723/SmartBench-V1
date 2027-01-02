@@ -44,7 +44,7 @@
 The prototype signal and power interfaces are frozen. Physical pin numbering, connector orientation, pull-up topology, protection and footprint fit remain subject to P3 design review. P2.01 verified shared-bus operation without additional external pull-ups.
 
 > [!NOTE]
-> **Follow-up — December 29, 2026 (P3.01):** The formal carrier schematic retains these prototype electrical interfaces. The [Carrier PCB Pin Map](../P3.01_Formal_Schematic/pin_map.md) documents the actual schematic connector and test-point assignments, the preliminary input fuse, optional DNP pull-ups, and decoupling capacitors. Physical connector fit and hardware validation remain pending.
+> **Follow-up — December 29, 2026 (P3.01):** The formal carrier schematic retains these prototype electrical interfaces. The [Carrier PCB Pin Map](../P3_PCB_Design/pin_map.md) documents the actual schematic connector and test-point assignments, the preliminary input fuse, optional DNP pull-ups, and decoupling capacitors. Physical connector fit and hardware validation remain pending.
 
 - [Prototype acceptance](README.md)
 - [P2.04 integrated firmware](../P2.04_Firmware_Integration/README.md)
