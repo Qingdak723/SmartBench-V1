@@ -14,13 +14,13 @@ I am developing the system through component selection, circuit design, embedded
 ## Project Status & Roadmap
 
 > [!NOTE]
-> **In development — P3: PCB Layout Complete (Digital Design)**
+> **In development — P3: PCB Design Complete; Fabrication Order Submitted**
 >
-> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement (P1.01), component inspection (P1.02), and electrical testing (P1.03) are complete. P2.01 (ESP32 & I²C Communication), P2.02 (INA219 Current & Power Monitoring), P2.03 (OLED Display), and P2.04 (Firmware Integration & CSV Data Logging) are complete. P2.05 prototype acceptance and interface freezing are complete, concluding P2 (5/5 milestones). P3.01 formal schematic design and the P3.03 digital PCB layout are complete. P3.02 footprint assignment is complete; physical fit verification remains pending, followed by P3.04 design review and P3.05 fabrication preparation.
+> All P0 preparation milestones and the P4.01 MATLAB exercises have been completed. Hardware procurement (P1.01), component inspection (P1.02), and electrical testing (P1.03) are complete. P2.01 (ESP32 & I²C Communication), P2.02 (INA219 Current & Power Monitoring), P2.03 (OLED Display), and P2.04 (Firmware Integration & CSV Data Logging) are complete. P2.05 prototype acceptance and interface freezing are complete, concluding P2 (5/5 milestones). P3 schematic design, footprint revisions, layout, design verification, and fabrication preparation are complete (5/5 milestones). I submitted the fabrication order for five boards on January 2, 2027.
 >
-> The ESP32-C3, INA219, and OLED now operate together on a shared I²C bus. Live voltage, current, and calculated power display and serial CSV output were verified at 2 Hz over a 30-second dynamic voltage test (61 samples, no missing samples). Alternating A/B tests supported retaining an additional calibration-register read as a temporary firmware workaround for the load-power-cycle measurement issue; its root cause remains unresolved. Final cold start, load supply power cycle, and ESP32 reset checks passed. P2.05 confirmed functional operation with 100 Ω and 47 Ω loads and froze the electrical interfaces. The P3.01 carrier schematic preserves the frozen prototype interfaces and adds screw-terminal connections, a preliminary input fuse, optional DNP pull-ups, decoupling capacitors, and test points. The saved schematic passed ERC with 0 errors and 0 warnings, and all seven functional nets were cross-checked. The 95 × 85 mm two-layer carrier PCB has been routed, labeled, and checked in KiCad. Final DRC reported 0 errors, 0 warnings, 0 unconnected items, and 0 schematic parity issues; one tuning-profile check remains ignored. Formal calibration, independent measurement accuracy, long-term stability, physical footprint fit, manufacturing review, and assembled PCB performance remain pending.
+> The ESP32-C3, INA219, and OLED now operate together on a shared I²C bus. Live voltage, current, and calculated power display and serial CSV output were verified at 2 Hz over a 30-second dynamic voltage test (61 samples, no missing samples). Alternating A/B tests supported retaining an additional calibration-register read as a temporary firmware workaround for the load-power-cycle measurement issue; its root cause remains unresolved. Final cold start, load supply power cycle, and ESP32 reset checks passed. P2.05 confirmed functional operation with 100 Ω and 47 Ω loads and froze the electrical interfaces. The P3.01 carrier schematic preserves the frozen prototype interfaces and adds screw-terminal connections, a preliminary input fuse, optional DNP pull-ups, decoupling capacitors, and test points. The saved schematic passed ERC with 0 errors and 0 warnings, and all seven functional nets were cross-checked. The 95 × 85 mm two-layer carrier PCB has been routed, labeled, and checked in KiCad. Final DRC reported 0 errors, 0 warnings, 0 unconnected items, and 0 schematic parity issues; one tuning-profile check remains ignored. The fuseholder and terminal footprints were revised using measured dimensions; the final Gerber files were reviewed and the fabrication order submitted. Production artwork confirmation, capacitor procurement, assembled fit, calibration, independent accuracy, and long-term stability remain pending.
 
-<sub>*Last updated: December 30, 2026*</sub>
+<sub>*Last updated: January 2, 2027*</sub>
 
 ### Preparation
 
@@ -33,12 +33,12 @@ I am developing the system through component selection, circuit design, embedded
 ### Hardware & Firmware Development
 
 - [x] `P2` — Module testing, firmware integration, and prototype acceptance *(5/5 tasks complete)*
-- [ ] `P3` — SmartBench PCB design and fabrication
+- [x] `P3` — SmartBench PCB design and fabrication preparation *(5/5 tasks complete; order submitted)*
   - [x] `P3.01` — Formal schematic design
-  - [ ] `P3.02` — Footprint and mechanical design *(footprints assigned; physical verification pending)*
-  - [x] `P3.03` — Dual-layer PCB layout *(digital design complete)*
-  - [ ] `P3.04` — Pre-manufacturing design review
-  - [ ] `P3.05` — Fabrication preparation
+  - [x] `P3.02` — Footprint and mechanical design *(pre-assembly verification; actual fit pending)*
+  - [x] `P3.03` — Dual-layer PCB layout
+  - [x] `P3.04` — Pre-manufacturing design review
+  - [x] `P3.05` — Fabrication preparation and order submission
 
 ### Analysis & Validation
 
@@ -70,7 +70,7 @@ I am developing the system through component selection, circuit design, embedded
 | Display | `SSD1306` · 128 × 64 I²C OLED | Real-time measurement display |
 | PCB | Custom two-layer carrier board | Hardware integration |
 
-<sub>*The initial I²C communication configuration and detected device addresses are documented in [P2.01](learning/P2.01_ESP32_I2C/README.md). The electrical connections were frozen in [P2.05](learning/P2.05_Prototype_Acceptance/pin_map.md). The [P3.01 carrier schematic](learning/P3.01_Formal_Schematic/README.md) and [P3.03 PCB layout](learning/P3.03_PCB_Layout/README.md) maintain these interfaces. Exact module pull-up topology, calibration, footprint fit, and PCB performance remain subject to verification.*</sub>
+<sub>*The initial I²C communication configuration and detected device addresses are documented in [P2.01](learning/P2.01_ESP32_I2C/README.md). The electrical connections were frozen in [P2.05](learning/P2.05_Prototype_Acceptance/pin_map.md). The [P3 carrier PCB design](learning/P3_PCB_Design/README.md) maintains these interfaces. Exact module pull-up topology, calibration, footprint fit, and PCB performance remain subject to verification.*</sub>
 
 ### Planned Architecture
 
@@ -101,7 +101,7 @@ The [integrated prototype firmware and operating instructions](learning/P2.04_Fi
 
 See the [Development Environment](docs/environment.md) for software versions, dependencies, and configuration details.
 
-<sub>*Prototype operation is documented in P2.04, and the [confirmed pin map and wiring diagram](learning/P2.05_Prototype_Acceptance/pin_map.md) are available in P2.05. The [formal carrier schematic](hardware/SmartBench_V1/SmartBench_V1.kicad_sch) and [carrier PCB pin map](learning/P3.01_Formal_Schematic/pin_map.md) are available in P3.01. The [routed carrier PCB](hardware/SmartBench_V1/SmartBench_V1.kicad_pcb) and [P3.03 development record](learning/P3.03_PCB_Layout/README.md) are available. Physical fit verification and PCB assembly instructions remain pending.*</sub>
+<sub>*Prototype operation is documented in P2.04, and the [confirmed pin map and wiring diagram](learning/P2.05_Prototype_Acceptance/pin_map.md) are available in P2.05. The [formal carrier schematic](hardware/SmartBench_V1/SmartBench_V1.kicad_sch) and [carrier PCB pin map](learning/P3_PCB_Design/pin_map.md) are available in P3. The [routed carrier PCB](hardware/SmartBench_V1/SmartBench_V1.kicad_pcb), [P3 development record](learning/P3_PCB_Design/README.md), and [manufacturing ZIP](manufacturing/SmartBench_V1_REV1.0_Gerber.zip) are available. Actual assembly fit and PCB assembly instructions remain pending.*</sub>
 
 ## Project Motivation
 
@@ -163,18 +163,14 @@ I independently combined the INA219 and OLED firmware, developed a real-time das
 
 I verified the integrated breadboard prototype with two resistive loads, compared its readings with a digital multimeter, and confirmed the electrical interfaces for the carrier PCB design.
 
-### [`P3.01` — Formal Schematic Design](learning/P3.01_Formal_Schematic/README.md)
+### [`P3` — PCB Design & Fabrication Preparation](learning/P3_PCB_Design/README.md)
 
-I translated the verified breadboard wiring into the formal SmartBench carrier schematic and included input protection, optional pull-up resistors, decoupling capacitors, and test points. I completed ERC with zero errors and warnings and cross-checked the seven functional nets.
+I translated the verified prototype into a formal schematic, routed the two-layer board, measured physical components, revised the fuseholder and terminal footprints, and verified the final design. I exported and reviewed the production files and submitted a five-board order on January 2, 2027.
 
-### [`P3.03` — Dual-Layer PCB Layout](learning/P3.03_PCB_Layout/README.md)
+![SmartBench V1 carrier PCB — 3D preview](learning/P3_PCB_Design/figures/pcb_perspective.webp)
 
-I completed the two-layer carrier PCB layout, iterated on component placement, routed the load and logic networks, and added a ground plane and functional silkscreen. The saved board passed DRC with zero errors, warnings, unconnected items, and schematic parity issues. Physical footprint verification remains pending in P3.02.
-
-![SmartBench V1 carrier PCB — 3D preview](learning/P3.03_PCB_Layout/figures/pcb_perspective.webp)
-
-<sub>*Digital 3D preview of the carrier board; physical manufacture and module fit are pending.*</sub>
-
+<sub>*December 30 layout preview before final footprint refinements. Board fabrication and assembly are pending.*</sub>
+ 
 ## Testing & Validation
 
 ### Validation Targets
