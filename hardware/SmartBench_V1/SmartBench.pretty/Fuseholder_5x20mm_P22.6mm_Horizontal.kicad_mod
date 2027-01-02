@@ -3,11 +3,11 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(property "Reference" "REF**"
-		(at 0 -7.5 0)
+	(property "Reference" "F1"
+		(at 14.8 0 270)
 		(unlocked yes)
 		(layer "F.SilkS")
-		(uuid "13db26ff-29a1-4076-aa0b-047ead42b64b")
+		(uuid "68af5557-7da0-4cdc-ae27-2aa196a3a4cb")
 		(effects
 			(font
 				(size 1 1)
@@ -15,11 +15,11 @@
 			)
 		)
 	)
-	(property "Value" "Fuseholder_5x20mm_P22.6mm_Horizontal"
-		(at 0 7.5 0)
+	(property "Value" "500mA"
+		(at 0.1725 2 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "908e7427-3419-4ec6-9567-938fc2e16d7b")
+		(uuid "954c926c-3b74-4433-9d12-9ece263577b8")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "9c6710f2-e69e-4f55-9ca3-002d6fae1077")
+		(uuid "e30613aa-a652-4b83-82d9-1273dd9c479c")
 		(effects
 			(font
 				(size 1 1)
@@ -40,12 +40,12 @@
 			)
 		)
 	)
-	(property "Description" ""
+	(property "Description" "Fuse"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "43f42b13-2780-4f0b-98c5-f0b368b63da2")
+		(uuid "8925b4f1-ae89-4013-933a-291fbc69cfcd")
 		(effects
 			(font
 				(size 1 1)
@@ -53,6 +53,9 @@
 			)
 		)
 	)
+	(property ki_fp_filters "*Fuse*")
+	(sheetname "/")
+	(sheetfile "SmartBench_V1.kicad_sch")
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
@@ -64,7 +67,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "f0e222f3-de09-4398-864e-c8d1c0ca7ef5")
+		(uuid "cb546a2a-05c9-4c06-9d39-faff5526258b")
 	)
 	(fp_rect
 		(start -14 -6)
@@ -75,7 +78,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "94400a85-a17f-45b3-abce-d5d35fc17a9c")
+		(uuid "23ec1fa3-10d5-49a1-803c-fa3c5accfa57")
 	)
 	(fp_rect
 		(start -13 -5)
@@ -86,13 +89,13 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "167a28de-b3b6-49dd-9a88-48e7ab8fee53")
+		(uuid "f536204b-9e4a-4e51-9273-68a8e7662c61")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "25d04ab2-df85-4c00-bc07-a16dc65a4612")
+		(uuid "6158e54c-013f-4791-bae1-49aa6c78f685")
 		(effects
 			(font
 				(size 1 1)
@@ -101,20 +104,20 @@
 		)
 	)
 	(pad "1" thru_hole circle
-		(at -11.3 0)
+		(at -11.4 0)
 		(size 3 3)
-		(drill 1.5)
+		(drill 1.8)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "ac6e8cb3-19aa-4b31-b062-d940332a89f0")
+		(uuid "82d20547-2b7d-4fc2-9224-d8e4e345e22c")
 	)
 	(pad "2" thru_hole circle
-		(at 11.3 0)
+		(at 11.4 0)
 		(size 3 3)
-		(drill 1.5)
+		(drill 1.8)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "5389b2cb-16d2-4a19-8741-159314d5f0e0")
+		(uuid "f104d8f3-e729-4b7a-af7f-1a50adce25ed")
 	)
 	(embedded_fonts no)
 )
