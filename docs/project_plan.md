@@ -2,7 +2,7 @@
 
 *SmartBench V1 — Design Requirements and Experimental Plan*
 
-**Last updated:** December 30, 2026
+**Last updated:** January 2, 2027
 
 This document defines the planned system specifications,
 development phases, hardware requirements, and
@@ -13,17 +13,17 @@ experimental validation strategy for SmartBench V1.
 | Item | Design Baseline | Verification |
 | :--- | :--- | :--- |
 | Measurement | 1–5 V DC, ≤250 mA | Low-voltage prototype and current limit |
-| MCU | `ESP32-C3-DevKitM-1 V1.0` | Board model and preliminary dimensions documented in P1.02; basic MCU operation and prototype I²C on GPIO4/GPIO5 verified in P2.01; GPIO4/GPIO5 electrical interfaces frozen in P2.05; exact module ordering suffix and physical connector verification pending |
+| MCU | `ESP32-C3-DevKitM-1 V1.0` | Board model and preliminary dimensions documented in P1.02; basic MCU operation and prototype I²C on GPIO4/GPIO5 verified in P2.01; GPIO4/GPIO5 electrical interfaces frozen in P2.05; header mating checked; exact module ordering suffix and assembled fit pending |
 | Sensor | `DFRobot SEN0291 INA219`, nominal 10 mΩ shunt | Module and R010 marking inspected in P1.02; I²C address 0x45 verified in P2.01; basic voltage, current, and power reporting verified in P2.02; live measurement and calculated load power integrated in P2.04; formal calibration and independent accuracy validation pending; do not reuse 0.1 Ω calibration settings |
 | Display | `SSD1306` 128 × 64 I²C OLED, 3.3 V compatible | Physical pin labels and dimensions documented in P1.02; 3.3 V idle levels and I²C address 0x3C verified in P2.01; SSD1306-compatible display operation verified in P2.03 using U8g2; live INA219 display integration verified in P2.04; exact controller identity and pull-up topology remain pending |
-| Power | USB for MCU; separate current-limited supply for load | Shared ground and independent positive supply rails confirmed for the breadboard prototype in P2.05; P3.01 schematic retains the separate rails and common ground and includes a preliminary series input fuse; final protection selection, design review, and physical validation pending |
-| PCB | Two-layer carrier board with plug-in modules | P3.01 schematic ERC and seven functional nets verified; P3.03 95 × 85 mm layout and enabled DRC checks complete; P3.02 physical footprint fit, antenna and assembly clearance review, P3.04 design review, and fabrication files pending |
+| Power | USB for MCU; separate current-limited supply for load | Shared ground and independent positive supply rails confirmed for the breadboard prototype in P2.05; P3.01 schematic retains the separate rails and common ground and includes a preliminary series input fuse; design review complete; actual fuse characteristics and protection effectiveness pending |
+| PCB | Two-layer carrier board with plug-in modules | P3 design checks complete; fuseholder and terminal footprints revised from measurements; final manufacturing files reviewed and five-board order submitted January 2; production confirmation and assembled fit pending |
 | Sampling | 2 Hz (500 ms) | P2.04: 61 samples over 30 s, 0.500 s intervals, no missing samples; long-term verification pending |
 | Validation | Voltage error ≤2%; current error ≤5% at 50–230 mA; 30 min stability | Independent reference measurements using a DMM |
 
 **CSV format:** `time_s,voltage_V,current_A,power_W`
 
-<sub>*Design and validation targets remain unchanged. Preliminary physical inspection is documented in [P1.02 Component Inspection](../learning/P1.02_Component_Inspection/README.md) and its [mechanical dimensions](../learning/P1.02_Component_Inspection/mechanical_dimensions.md). Basic multimeter operation and bench power supply CV/CC behavior have been verified in [P1.03 Basic Electrical Testing](../learning/P1.03_Electrical_Testing/README.md). Basic MCU and I²C communication are verified in [P2.01](../learning/P2.01_ESP32_I2C/README.md). Basic INA219 measurements and a preliminary multimeter comparison are documented in [P2.02](../learning/P2.02_INA219/README.md). Independent OLED operation and the simulated-data dashboard are documented in [P2.03](../learning/P2.03_OLED/README.md). Live sensor-to-display integration and short-term CSV acquisition were verified in [P2.04](../learning/P2.04_Firmware_Integration/README.md). [P2.05 prototype acceptance](../learning/P2.05_Prototype_Acceptance/README.md) confirmed the 100 Ω and 47 Ω load tests and the electrical interface baseline. The formal schematic was subsequently verified in [P3.01](../learning/P3.01_Formal_Schematic/README.md), and the digital PCB layout was completed in [P3.03](../learning/P3.03_PCB_Layout/README.md). Formal calibration, independent accuracy validation, and PCB fit remain pending.*</sub>
+<sub>*Design and validation targets remain unchanged. Preliminary physical inspection is documented in [P1.02 Component Inspection](../learning/P1.02_Component_Inspection/README.md) and its [mechanical dimensions](../learning/P1.02_Component_Inspection/mechanical_dimensions.md). Basic multimeter operation and bench power supply CV/CC behavior have been verified in [P1.03 Basic Electrical Testing](../learning/P1.03_Electrical_Testing/README.md). Basic MCU and I²C communication are verified in [P2.01](../learning/P2.01_ESP32_I2C/README.md). Basic INA219 measurements and a preliminary multimeter comparison are documented in [P2.02](../learning/P2.02_INA219/README.md). Independent OLED operation and the simulated-data dashboard are documented in [P2.03](../learning/P2.03_OLED/README.md). Live sensor-to-display integration and short-term CSV acquisition were verified in [P2.04](../learning/P2.04_Firmware_Integration/README.md). [P2.05 prototype acceptance](../learning/P2.05_Prototype_Acceptance/README.md) confirmed the 100 Ω and 47 Ω load tests and the electrical interface baseline. [P3](../learning/P3_PCB_Design/README.md) documents schematic and PCB design, footprint revisions, verification, and fabrication order submission. Formal calibration, independent accuracy validation, and assembled PCB fit remain pending.*</sub>
 
 ### Frozen Prototype Electrical Interfaces
 
@@ -68,11 +68,11 @@ The formal carrier schematic was completed and checked on December 29, 2026. The
 | Test access | Seven test points for the seven functional nets |
 | Verification | Final ERC: 0 errors, 0 warnings; seven functional nets cross-checked; four existing ignored ERC checks remain |
 
-See the [P3.01 development log](../learning/P3.01_Formal_Schematic/README.md), [carrier PCB pin map](../learning/P3.01_Formal_Schematic/pin_map.md), and [ERC report](../learning/P3.01_Formal_Schematic/validation/erc_report.txt) for connector assignments, validation scope, and remaining checks.
+See the [P3.01 development log](../learning/P3_PCB_Design/README.md), [carrier PCB pin map](../learning/P3_PCB_Design/pin_map.md), and [ERC report](../learning/P3_PCB_Design/validation/erc_report.txt) for connector assignments, validation scope, and remaining checks.
 
 The existing 1–5 V DC, ≤250 mA design envelope remains unchanged. F1 is an additional protection measure; the external DC supply must be current-limited. Exact terminal and fuse parts, footprint fit, module pull-up and onboard decoupling topology, PCB performance, and protection effectiveness remain pending.
 
-### Carrier PCB Layout (P3.03)
+### Carrier PCB Layout (P3.03 — December 30 baseline)
 
 The digital layout was completed on December 30, 2026. The board preserves the P3.01 electrical baseline, with the following implemented layout parameters recorded from the saved KiCad project.
 
@@ -90,9 +90,23 @@ The digital layout was completed on December 30, 2026. The board preserves the P
 | Decoupling placement | C1 near J2 (OLED); C2 near J1 (INA219); the P3.01 intended reference locations were reversed during layout. Both remain 100 nF between 3V3 and GND. |
 | DRC | 0 errors, 0 warnings, 0 unconnected items, 0 schematic parity issues; tuning profile track geometries remains ignored |
 
-The [P3.03 development record](../learning/P3.03_PCB_Layout/README.md) / [DRC report](../learning/P3.03_PCB_Layout/validation/drc_report.txt) document the routed board and validation scope. The ESP32 antenna region is drawn beyond the board outline; actual antenna and module clearances require confirmation before manufacture.
+The [P3.03 development record](../learning/P3_PCB_Design/README.md) / [DRC report](../learning/P3_PCB_Design/validation/drc_report.txt) document the routed board and validation scope. The ESP32 antenna region is drawn beyond the board outline; actual RF performance and assembled clearances remain to be verified.
 
-P3.02 requires physical verification of the fuseholder, terminals, headers, modules, mounting holes, and overall assembly clearances. P3.04 will review electrical and mechanical design, component ratings, and manufacturing constraints before P3.05 fabrication preparation. Operating limits, calibration targets, and the measurement validation plan remain unchanged.
+### Final Carrier PCB Configuration (January 2, 2027)
+
+The footprint and manufacturing review is complete for the current pre-assembly scope. The December 30 layout table above is retained as a historical baseline.
+
+| Item | Final configuration / status |
+| :--- | :--- |
+| F1 footprint | 22.80 mm pad pitch; 1.80 mm drill; 3.00 mm pad diameter |
+| J3 / J4 / J5 | 5.08 mm pitch retained; 1.50 mm drill; 2.60 mm pad size |
+| U1 / J1 / J2 headers | 0.90 mm / 1.00 mm drills; header mating checked |
+| C1 / C2 | 100 nF, selected 50 V radial ceramic; 2.50 mm board pitch, 0.80 mm drill; purchase and actual fit pending |
+| PCB fabrication | 95 × 85 mm, FR-4, 2 layers, 1.6 mm, 1 oz outer copper; green mask, white silkscreen, lead-free OSP |
+| Final validation | January 2 ERC and enabled DRC: 0 errors and warnings; GUI unconnected and schematic parity counts 0 |
+| Order status | Five boards ordered from JLCPCB on January 2; production artwork confirmation and delivery pending |
+
+See the [P3 development record](../learning/P3_PCB_Design/README.md), [final ERC](../learning/P3_PCB_Design/validation/final_erc.rpt), [final DRC](../learning/P3_PCB_Design/validation/final_drc.rpt), and [submitted Gerber package](../manufacturing/SmartBench_V1_REV1.0_Gerber.zip). Operating limits, calibration targets, and the measurement validation plan remain unchanged. Actual component fit, assembly clearance, fuse characteristics, and electrical performance remain pending.
 
 ### Deferred Features
 

@@ -3,7 +3,7 @@
 *SmartBench V1 — P0.01 Environment Setup*
 
 **Initial environment recorded:** December 18, 2026  
-**Last updated:** December 30, 2026
+**Last updated:** January 2, 2027
 
 I set up the following development environment before starting the firmware, PCB design, and data analysis stages of SmartBench.
 
@@ -122,7 +122,7 @@ See [P2.04 — Firmware Integration & CSV Data Logging](../learning/P2.04_Firmwa
 | Verification | KiCad ERC and independent CLI ERC/netlist export |
 | Result | 0 errors, 0 warnings; seven functional nets cross-checked |
 
-The original KiCad 10.0 environment record is retained. No new software dependency was introduced. See [P3.01 — Formal Schematic Design](../learning/P3.01_Formal_Schematic/README.md) for the schematic and validation artifacts.
+The original KiCad 10.0 environment record is retained. No new software dependency was introduced. See [P3.01 — Formal Schematic Design](../learning/P3_PCB_Design/README.md) for the schematic and validation artifacts.
 
 ## PCB Layout & DRC Verification (P3.03)
 
@@ -135,7 +135,22 @@ The original KiCad 10.0 environment record is retained. No new software dependen
 | Verification | PCB Editor GUI DRC; CLI DRC with zone refill and schematic parity |
 | Result | 0 errors, 0 warnings, 0 unconnected items, 0 schematic parity issues |
 
-No new software dependency was introduced. See [P3.03 — Dual-Layer PCB Layout](../learning/P3.03_PCB_Layout/README.md) and the [DRC report](../learning/P3.03_PCB_Layout/validation/drc_report.txt). Physical footprint fit and the manufacturing review remain pending.
+No new software dependency was introduced. See [P3.03 — Dual-Layer PCB Layout](../learning/P3_PCB_Design/README.md) and the [DRC report](../learning/P3_PCB_Design/validation/drc_report.txt). The December 30 entry records the original layout checkpoint.
+
+## Footprint Revision & Fabrication Preparation (P3.02–P3.05)
+
+**Recorded:** January 2, 2027
+
+| Item | Verified configuration / observation |
+| :--- | :--- |
+| KiCad | 10.0; Gerber and drill headers identify 10.0.9 |
+| Project library | `SmartBench.pretty` |
+| Library nicknames | `SmartBench` and `TerminalBlock_SmartBench`, both resolving to the same project-relative library |
+| Verification | GUI ERC and DRC after footprint synchronization; Gerber and drill export |
+| Result | 0 errors, 0 warnings, 0 unconnected items and 0 schematic parity issues; ignored checks retained |
+| Fabrication workflow | Gerber X2 layers, Excellon PTH/NPTH drills, JLCPCB preview and order submission |
+
+No new firmware library or MATLAB dependency was introduced. See [P3](../learning/P3_PCB_Design/README.md), the [final ERC report](../learning/P3_PCB_Design/validation/final_erc.rpt), and the [final DRC report](../learning/P3_PCB_Design/validation/final_drc.rpt).
 
 ## MATLAB Environment
 
